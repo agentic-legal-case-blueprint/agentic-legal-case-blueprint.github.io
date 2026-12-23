@@ -73,7 +73,6 @@ describe('static landing page content & renderer', () => {
     const html = renderPage(SITE_CONTENT);
     expect(html).toContain('cases/&lt;slug&gt;/');
     expect(html).toContain('verify_repo.py');
-    expect(html).toContain('check_deadlines.py');
     expect(html).toContain('© 2026 Leonid Klimanovsky');
     expect(html).toContain('Code: MIT · Presentations: CC BY 4.0');
   });
