@@ -122,7 +122,7 @@ export const SITE_CONTENT: SiteContent = {
   decks: [
     {
       title: 'Architecture Blueprint',
-      subtitle: '6-slide executive overview of the 3-layer architecture & guardrails',
+      subtitle: '6-slide overview of the 3-layer architecture & guardrails',
       files: {
         en: `${DOCS_RELEASES_BASE}/architecture-blueprint-en.pdf`,
         ru: `${DOCS_RELEASES_BASE}/architecture-blueprint-ru.pdf`,
@@ -192,12 +192,12 @@ export const SITE_CONTENT: SiteContent = {
     {
       title: 'Deterministic Verification (verify_repo.py)',
       description:
-        'Checks page citations and quotes against the transcription of the cited physical page, sequential page numbering, [ILLEGIBLE] sync, YAML schemas, and that no case binaries are in Git. It is a script, not an AI judgment.',
+        'Checks page citations and quotes against the transcription of the cited physical page, sequential page numbering, [ILLEGIBLE] sync, YAML schemas, and that no case binaries are in Git. It compares text with the transcription and does not open the PDF.',
     },
     {
       title: 'AI Transcription Checked Against the PDF (cross_check.py)',
       description:
-        'AI transcribes the PDF in 4-page batches and keeps source typos. A second reading (text layer or OCR) then compares every number and lists the pages a person should check.',
+        'AI transcribes the PDF in 4-page batches and keeps source typos. A script then compares every number with the text stored in the PDF. Scans have no such text, so a second agent reads them from scratch. No OCR program is needed. You compare important scan pages yourself.',
     },
     {
       title: 'Indirect Prompt-Injection Defense',

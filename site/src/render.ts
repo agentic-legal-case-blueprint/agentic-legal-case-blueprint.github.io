@@ -185,7 +185,7 @@ export function renderPage(content: SiteContent): string {
               Presentations (Auto-Built PDFs)
             </h2>
             <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
-              Executive overview decks in English, Russian, and Hebrew (RTL)
+              Overview decks in English, Russian, and Hebrew (RTL)
             </p>
           </div>
           <a
@@ -258,7 +258,7 @@ export function renderPage(content: SiteContent): string {
           Core Guardrails
         </h2>
         <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
-          Verified by deterministic code, not LLM guesswork
+          Citations checked by a script, not by the AI
         </p>
         <ul class="mt-8 space-y-5">
           ${guardrailsHtml}
@@ -270,7 +270,7 @@ export function renderPage(content: SiteContent): string {
           Quick Start
         </h2>
         <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
-          From template to private case workspace in 5 minutes
+          From template to private case workspace
         </p>
         <ol class="mt-8 space-y-4">
           ${quickStartHtml}
