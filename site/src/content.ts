@@ -28,6 +28,30 @@ export interface QuickStartStep {
   readonly note: string;
 }
 
+export interface BoutiqueLayer {
+  readonly number: string;
+  readonly tag: string;
+  readonly title: string;
+  readonly hebrewName?: string;
+  readonly summary: string;
+}
+
+export interface IsraelBoutiqueGuide {
+  readonly eyebrow: string;
+  readonly heading: string;
+  readonly intro: string;
+  readonly layers: readonly BoutiqueLayer[];
+  readonly ethicsTitle: string;
+  readonly ethicsSummary: string;
+  readonly videoGuideLabel: string;
+  readonly videoGuideUrl: string;
+  readonly files: {
+    readonly en: string;
+    readonly ru: string;
+    readonly he: string;
+  };
+}
+
 export interface SiteContent {
   readonly siteUrl: string;
   readonly templateRepoUrl: string;
@@ -39,6 +63,7 @@ export interface SiteContent {
   readonly intro: string;
   readonly layers: readonly ArchitectureLayer[];
   readonly decks: readonly DeckDownload[];
+  readonly israelBoutique: IsraelBoutiqueGuide;
   readonly guardrails: readonly GuardrailItem[];
   readonly quickStart: readonly QuickStartStep[];
   readonly author: string;
@@ -114,6 +139,55 @@ export const SITE_CONTENT: SiteContent = {
       },
     },
   ],
+  israelBoutique: {
+    eyebrow: 'Israel LegalTech Boutique (1–5 Lawyers)',
+    heading: 'Closed-contour architecture for Israeli boutique law firms',
+    intro:
+      'A practical companion blueprint unifying Israeli court sync, practice management, verified legal databases, and closed AI via MCP — aligned with Israel Bar Ethics Opinion AT/60/24 (updated Sept 18, 2026).',
+    layers: [
+      {
+        number: '01',
+        tag: 'Courts',
+        title: 'Net HaMishpat',
+        hebrewName: 'נט המשפט',
+        summary:
+          'Auto-sync of filings, court decisions, hearing dates, and automated machine transcripts (תמליל מכונה).',
+      },
+      {
+        number: '02',
+        tag: 'Practice Core',
+        title: 'Odcanit / Techdin One',
+        hebrewName: 'עודכנית',
+        summary:
+          'Case files, deadlines, billing & role permissions; official Odcanit Platinum 2.2 MCP connector (ai.od.co.il/mcp, OAuth 2.0).',
+      },
+      {
+        number: '03',
+        tag: 'Legal Research',
+        title: 'Nevo / Techdin Legal',
+        hebrewName: 'נבו / טקדין',
+        summary:
+          'Verified statutes and 8M+ Israeli rulings via Nevo MCP (stream.nevo.co.il/mcp/nevo) with direct primary-source click-through.',
+      },
+      {
+        number: '04',
+        tag: 'Closed AI Contour',
+        title: 'Claude Team / ChatGPT Business / Copilot',
+        summary:
+          'Contractual zero-training tiers, repeatable Office Skills, and mandatory lawyer verification before court submission.',
+      },
+    ],
+    ethicsTitle: 'Israel Bar Ethics Opinion AT/60/24 Baseline:',
+    ethicsSummary:
+      'Closed AI contours only for restricted client data (מידע מוגבל), zero unverified citations before court submission (Sec. 35), and no autonomous legal agents (Sec. 52).',
+    videoGuideLabel: 'Odcanit MCP setup guide (YouTube) ↗',
+    videoGuideUrl: 'https://www.youtube.com/watch?v=y06eQUpCRSA',
+    files: {
+      en: `${DOCS_RELEASES_BASE}/israel-legaltech-boutique-en.pdf`,
+      ru: `${DOCS_RELEASES_BASE}/israel-legaltech-boutique-ru.pdf`,
+      he: `${DOCS_RELEASES_BASE}/israel-legaltech-boutique-he.pdf`,
+    },
+  },
   guardrails: [
     {
       title: 'Deterministic Verification (verify_repo.py)',

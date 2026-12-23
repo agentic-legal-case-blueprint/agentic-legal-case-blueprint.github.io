@@ -53,6 +53,26 @@ export function renderPage(content: SiteContent): string {
     )
     .join('\n');
 
+  const boutiqueLayersHtml = content.israelBoutique.layers
+    .map(
+      (layer) => `
+        <article class="rounded border border-line border-t-[3px] border-t-accent bg-[#fbfaf6] p-5">
+          <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span class="inline-flex items-center rounded-[2px] bg-primary px-2 py-0.5 font-semibold text-[#fbf7ec]">Layer ${escapeHtml(layer.number)}</span>
+            <span>${escapeHtml(layer.tag)}</span>
+          </div>
+          <h3 class="mt-3 text-base font-semibold text-primary">
+            ${escapeHtml(layer.title)}${
+              layer.hebrewName
+                ? ` <span lang="he" dir="rtl" class="font-sans text-sm font-normal text-secondary">(${escapeHtml(layer.hebrewName)})</span>`
+                : ''
+            }
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-secondary">${escapeHtml(layer.summary)}</p>
+        </article>`,
+    )
+    .join('\n');
+
   const guardrailsHtml = content.guardrails
     .map(
       (item) => `
@@ -91,6 +111,7 @@ export function renderPage(content: SiteContent): string {
         <nav aria-label="Primary" class="flex items-center gap-5 text-xs font-medium text-secondary">
           <a href="#architecture" class="hover:text-primary">Architecture</a>
           <a href="#presentations" class="hover:text-primary">Presentations</a>
+          <a href="#israel-boutique" class="hover:text-primary">Israel Guide</a>
           <a href="#guardrails" class="hover:text-primary">Guardrails</a>
           <a href="#quick-start" class="hover:text-primary">Quick Start</a>
           <a href="${escapeHtml(content.templateRepoUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-accent hover:text-primary">GitHub</a>
@@ -191,6 +212,44 @@ export function renderPage(content: SiteContent): string {
               ${decksRowsHtml}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section id="israel-boutique" class="border-b border-line py-14">
+        <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
+          ${escapeHtml(content.israelBoutique.eyebrow)}
+        </h2>
+        <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
+          ${escapeHtml(content.israelBoutique.heading)}
+        </p>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-secondary">
+          ${escapeHtml(content.israelBoutique.intro)}
+        </p>
+
+        <div class="mt-7 grid gap-4 sm:grid-cols-2">
+          ${boutiqueLayersHtml}
+        </div>
+
+        <div class="mt-5 rounded border border-line border-l-[3px] border-l-accent bg-[#f3efe5] px-4 py-3 text-xs leading-relaxed text-secondary">
+          <strong class="font-semibold text-primary">${escapeHtml(content.israelBoutique.ethicsTitle)}</strong>
+          ${escapeHtml(content.israelBoutique.ethicsSummary)}
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div class="flex flex-wrap items-center gap-4 font-mono">
+            <span class="text-muted">Full 6-slide deck:</span>
+            <a class="text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(content.israelBoutique.files.en)}" target="_blank" rel="noopener noreferrer">EN PDF</a>
+            <a class="text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(content.israelBoutique.files.ru)}" target="_blank" rel="noopener noreferrer">RU PDF</a>
+            <a class="text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(content.israelBoutique.files.he)}" target="_blank" rel="noopener noreferrer">HE PDF (RTL)</a>
+          </div>
+          <a
+            href="${escapeHtml(content.israelBoutique.videoGuideUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-accent underline underline-offset-4 hover:text-primary"
+          >
+            ${escapeHtml(content.israelBoutique.videoGuideLabel)}
+          </a>
         </div>
       </section>
 

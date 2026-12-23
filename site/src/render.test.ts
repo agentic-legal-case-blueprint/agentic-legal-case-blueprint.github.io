@@ -40,7 +40,7 @@ describe('static landing page content & renderer', () => {
     expect(html).not.toContain('>agentic-legal-case-blueprint<');
 
     const anchorTags = [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
-    expect(anchorTags.length).toBeGreaterThanOrEqual(18);
+    expect(anchorTags.length).toBeGreaterThanOrEqual(23);
 
     for (const tag of anchorTags) {
       const hrefMatch = tag.match(/href="([^"]+)"/);
@@ -56,6 +56,17 @@ describe('static landing page content & renderer', () => {
         expect(tag, `Internal link ${href} must stay in same tab`).not.toContain('target="_blank"');
       }
     }
+  });
+
+  it('renders the Israel LegalTech Boutique companion section with 4 layers, AT/60/24, and Odcanit MCP video link', () => {
+    const html = renderPage(SITE_CONTENT);
+    expect(html).toContain('id="israel-boutique"');
+    expect(html).toContain('href="#israel-boutique"');
+    expect(html).toContain('Net HaMishpat');
+    expect(html).toContain('Odcanit / Techdin One');
+    expect(html).toContain('Nevo / Techdin Legal');
+    expect(html).toContain('AT/60/24');
+    expect(html).toContain('https://www.youtube.com/watch?v=y06eQUpCRSA');
   });
 
   it('reflects multi-case cases/<slug>/ architecture, guardrails, and dual licensing', () => {
