@@ -54,6 +54,7 @@ To update translations after editing `presentations/*/en.md`, follow [`.agents/s
 ├── .github/workflows/
 │   ├── build-decks.yml              # Automated PDF builds & GitHub Releases
 │   └── deploy-pages.yml             # Static site tests, build & GitHub Pages deploy
+├── assets/social/                   # 1280x640 GitHub Social Preview / OG cards (PNG + SVG)
 ├── presentations/
 │   ├── LICENSE.md                   # CC BY 4.0 license for slides
 │   ├── tokens.css                   # Editable design tokens + local @font-face
@@ -71,5 +72,5 @@ To update translations after editing `presentations/*/en.md`, follow [`.agents/s
 ## License
 
 * **Tooling, workflows & scripts:** **MIT License** — see [`LICENSE`](LICENSE).
-* **Presentation decks (`presentations/`):** **Creative Commons Attribution 4.0 International (CC BY 4.0)** — © 2026 Leonid Klimanovsky — see [`presentations/LICENSE.md`](presentations/LICENSE.md).
+* **Presentation decks & visual assets (`presentations/`, `assets/`):** **Creative Commons Attribution 4.0 International (CC BY 4.0)** — © 2026 Leonid Klimanovsky — see [`presentations/LICENSE.md`](presentations/LICENSE.md).
 * **Bundled fonts (`presentations/fonts/`):** **SIL Open Font License 1.1** — see [`presentations/fonts/OFL.txt`](presentations/fonts/OFL.txt).

@@ -150,8 +150,8 @@ export const SITE_CONTENT: SiteContent = {
       step: '2',
       title: 'Run the 5-Minute Cleanup & Enable Guardrails',
       command:
-        'rm -rf assets examples evals tests && git config core.hooksPath .githooks',
-      note: 'Also delete the !assets/** line from .gitignore so no binary can ever be tracked anywhere in your private case repo.',
+        'rm -rf examples evals tests && git config core.hooksPath .githooks',
+      note: 'Removes demo/test folders and enables the local pre-commit hook (.gitignore already blocks all binaries and inbox/ with zero exceptions).',
     },
     {
       step: '3',
