@@ -46,13 +46,14 @@ export interface SiteContent {
 }
 
 const DOCS_RELEASES_BASE =
-  'https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download';
+  'https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download';
 
 export const SITE_CONTENT: SiteContent = {
-  siteUrl: 'https://klimanovsky.github.io/agentic-legal-case-blueprint-docs/',
+  siteUrl: 'https://agentic-legal-case-blueprint.github.io/',
   templateRepoUrl: 'https://github.com/klimanovsky/agentic-legal-case-blueprint',
   templateGenerateUrl: 'https://github.com/klimanovsky/agentic-legal-case-blueprint/generate',
-  docsRepoUrl: 'https://github.com/klimanovsky/agentic-legal-case-blueprint-docs',
+  docsRepoUrl:
+    'https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io',
   releasesBaseUrl: DOCS_RELEASES_BASE,
   title: 'Agentic Legal Case Blueprint',
   tagline: 'A platform-agnostic, vendor-free architecture for legal case management.',

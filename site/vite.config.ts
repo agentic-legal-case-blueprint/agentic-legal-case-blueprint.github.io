@@ -4,7 +4,7 @@ import { SITE_CONTENT } from './src/content';
 import { renderPage } from './src/render';
 
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [
     tailwindcss(),
     {

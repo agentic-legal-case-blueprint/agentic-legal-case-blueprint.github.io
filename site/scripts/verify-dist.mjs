@@ -15,7 +15,14 @@ const html = fs.readFileSync(indexPath, 'utf-8');
 
 assert.ok(!html.includes('<!--APP_HTML-->'), 'Pre-render placeholder was not replaced');
 assert.ok(html.includes('property="og:image"'), 'Missing og:image meta tag');
-assert.ok(html.includes('og-image.png'), 'og:image does not reference og-image.png');
+assert.ok(
+  html.includes('https://agentic-legal-case-blueprint.github.io/og-image.png'),
+  'og:image does not reference root org og-image.png URL',
+);
+assert.ok(
+  !html.includes('klimanovsky.github.io') && !html.includes('agentic-legal-case-blueprint-docs'),
+  'Found stale pre-migration URLs in built HTML',
+);
 assert.ok(html.includes('name="twitter:card"'), 'Missing twitter:card meta tag');
 assert.ok(
   html.includes('https://github.com/klimanovsky/agentic-legal-case-blueprint/generate'),
@@ -34,7 +41,7 @@ const expectedPdfs = [
 for (const pdf of expectedPdfs) {
   assert.ok(
     html.includes(
-      `https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/${pdf}`,
+      `https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/${pdf}`,
     ),
     `Missing PDF release link in dist/index.html: ${pdf}`,
   );
