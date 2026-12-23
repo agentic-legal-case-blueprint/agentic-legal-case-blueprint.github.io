@@ -34,6 +34,30 @@ describe('static landing page content & renderer', () => {
     expect(html).toContain('Do not fork for real legal cases.');
   });
 
+  it('renders readable brand header title and opens only external links in a new tab', () => {
+    const html = renderPage(SITE_CONTENT);
+    expect(html).toMatch(/<a href="\/"[^>]*>\s*Agentic Legal Case Blueprint\s*<\/a>/);
+    expect(html).not.toContain('>agentic-legal-case-blueprint<');
+
+    const anchorTags = [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+    expect(anchorTags.length).toBeGreaterThanOrEqual(18);
+
+    for (const tag of anchorTags) {
+      const hrefMatch = tag.match(/href="([^"]+)"/);
+      expect(hrefMatch).not.toBeNull();
+      const href = hrefMatch![1];
+
+      if (href.startsWith('http://') || href.startsWith('https://')) {
+        expect(tag, `External link ${href} must open in new tab`).toContain('target="_blank"');
+        expect(tag, `External link ${href} must set noopener noreferrer`).toContain(
+          'rel="noopener noreferrer"',
+        );
+      } else {
+        expect(tag, `Internal link ${href} must stay in same tab`).not.toContain('target="_blank"');
+      }
+    }
+  });
+
   it('reflects multi-case cases/<slug>/ architecture, guardrails, and dual licensing', () => {
     const html = renderPage(SITE_CONTENT);
     expect(html).toContain('cases/&lt;slug&gt;/');

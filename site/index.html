@@ -8,11 +8,16 @@
       name="description"
       content="Vendor-free architecture for court filings, evidence, and deadlines using Google Drive, Private GitHub, Markdown, and Open Agent Skills (AGENTS.md / SKILL.md)."
     />
+    <meta name="author" content="Leonid Klimanovsky" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#111c35" />
     <link rel="canonical" href="https://agentic-legal-case-blueprint.github.io/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Agentic Legal Case Blueprint" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://agentic-legal-case-blueprint.github.io/" />
     <meta property="og:title" content="Agentic Legal Case Blueprint" />
     <meta
@@ -22,6 +27,10 @@
     <meta
       property="og:image"
       content="https://agentic-legal-case-blueprint.github.io/og-image.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Agentic Legal Case Blueprint — A platform-agnostic, vendor-free architecture for legal case management. Zero Case Binaries in Git · EN / RU / HE."
     />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
@@ -37,6 +46,42 @@
       name="twitter:image"
       content="https://agentic-legal-case-blueprint.github.io/og-image.png"
     />
+    <meta
+      name="twitter:image:alt"
+      content="Agentic Legal Case Blueprint — Public GitHub Template. Zero Case Binaries in Git · EN / RU / HE."
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Agentic Legal Case Blueprint",
+            "url": "https://agentic-legal-case-blueprint.github.io/",
+            "inLanguage": "en",
+            "author": {
+              "@type": "Person",
+              "name": "Leonid Klimanovsky"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Agentic Legal Case Blueprint",
+            "description": "A platform-agnostic, vendor-free architecture for legal case management using Google Drive, Private GitHub (cases/<slug>/), Markdown, and Open Agent Skills (AGENTS.md / SKILL.md).",
+            "url": "https://agentic-legal-case-blueprint.github.io/",
+            "codeRepository": "https://github.com/klimanovsky/agentic-legal-case-blueprint",
+            "license": "https://opensource.org/licenses/MIT",
+            "programmingLanguage": ["Markdown", "Python"],
+            "author": {
+              "@type": "Person",
+              "name": "Leonid Klimanovsky"
+            }
+          }
+        ]
+      }
+    </script>
 
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
