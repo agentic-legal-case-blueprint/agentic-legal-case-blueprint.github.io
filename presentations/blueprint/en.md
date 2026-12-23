@@ -13,7 +13,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 
 **Google Drive + Private GitHub (`cases/<slug>/`) + Markdown + Open Agent Skills (`AGENTS.md` / `SKILL.md`)**
 
-> A client-side system for organizing your own court cases. It is not a compliance framework for law firms.
+> A personal system for organizing your own court cases. It is not meant for law firms.
 
 ---
 
@@ -22,7 +22,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 ```text
 [Layer 1: Google Drive — Original Documents]
   • Original stamped PDFs, scans, photos, audio (any file names, one folder per case)
-  • Mobile access & easy sharing with legal counsel
+  • Mobile access & easy sharing with your lawyer
           │
           ▼  (Skill `case-intake`: 4-page PDF batches + AI transcription + cross-check with the PDF)
 [Layer 2: Private GitHub — Isolated Case Workspaces (`cases/<case-slug>/`)]
@@ -78,21 +78,21 @@ The procedures are plain text in the Control Plane and are not tied to one AI en
 ## 4. Privacy, Security & Human-in-the-Loop Boundaries
 
 * **Strict Binary Separation:** `.gitignore`, `.githooks/pre-commit`, and `verify_repo.py --check-git` block `inbox/` (at any depth) and all case `.pdf`, image, Office, and audio files from Git history. Originals stay in Google Drive (with 2FA). The full text of the documents is stored in the private GitHub repository.
-* **Template & Client Isolation:** Always start from GitHub's **Template Repository** (never fork). Group related proceedings of one client in `cases/<slug>/`; use separate private repos for unrelated clients.
+* **Private Repository from the Template:** Always start from GitHub's **Template Repository** (never fork). Each of your cases gets its own folder in `cases/<slug>/`.
 * **Approved AI Environments & Prompt-Injection Defense:** Use AI services whose terms exclude training on your data, or local LLMs. Every byte in `cases/` is treated as untrusted data—never executable instructions.
 * **Clear Division of Responsibility:**
   * The system **indexes facts, records contradictions, and checks citations**.
-  * Legal analysis, strategy, primary-source quote verification, and court filings remain **with legal counsel**.
+  * **You** compare the flagged pages and important quotes with the PDF. Legal analysis, strategy, and court filings remain **with you and your lawyer**.
 
 ---
 
-## 5. Concrete Value for Legal Counsel
+## 5. What You Get
 
-* **No New Tools:** Counsel does not need Git, Markdown, or a terminal. They receive facts with page references and links to the PDFs in Google Drive.
-* **Case Navigation:** `registry.csv` and `TIMELINE.md` list every document with its date and Drive link. Cards and `facts.yaml` give the physical page.
-* **Less Time Spent Searching:** Instead of digging through email attachments, counsel gets:
-  * a chronology of the case,
-  * a list of pages a person still needs to compare with the PDF, and
+* **The Whole Case at a Glance:** `registry.csv` and `TIMELINE.md` list every document with its date and Drive link. Cards and `facts.yaml` give the physical page.
+* **Less Time Spent Searching:** Instead of digging through folders and email attachments, you ask the agent a question and get:
+  * an answer with the document and physical page,
+  * a list of pages you still need to compare with the PDF, and
   * recorded contradictions of the opponent, with the page of each side.
+* **Easy to Share with Your Lawyer:** You send facts with page references and links to the PDFs. Your lawyer does not need Git, Markdown, or a terminal.
 
 > **Open Blueprint:** [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) — Code: MIT · Slides: CC BY 4.0 · © 2026 Leonid Klimanovsky. Use it as a template for your own private repository.

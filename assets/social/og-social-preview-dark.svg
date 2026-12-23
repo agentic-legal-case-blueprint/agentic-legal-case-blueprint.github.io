@@ -20,7 +20,7 @@
   <line x1="86" y1="120" x2="206" y2="120" stroke="#d9b166" stroke-width="1.5"/>
   <text x="86" y="218" font-family="'Noto Serif', Georgia, serif" font-weight="700" font-size="82" fill="#fbf7ec">Agentic Legal</text>
   <text x="86" y="304" font-family="'Noto Serif', Georgia, serif" font-weight="700" font-size="82" fill="#fbf7ec">Case Blueprint</text>
-  <text x="86" y="374" font-family="'Noto Sans', system-ui, sans-serif" font-weight="400" font-size="30" fill="#e0e5f0">A client-side system for organizing your own court cases</text>
+  <text x="86" y="374" font-family="'Noto Sans', system-ui, sans-serif" font-weight="400" font-size="30" fill="#e0e5f0">A personal system for organizing your own court cases</text>
   <text x="86" y="416" font-family="'Noto Sans', system-ui, sans-serif" font-weight="400" font-size="30" fill="#e0e5f0">with Google Drive, GitHub, and AI agents.</text>
   <line x1="86" y1="538" x2="1212" y2="538" stroke="#65758f" stroke-opacity="0.5" stroke-width="1.5"/>
   <text x="86" y="584" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" font-size="22" fill="#d5dceb">Incl. Israel Boutique LegalTech Guide</text>
