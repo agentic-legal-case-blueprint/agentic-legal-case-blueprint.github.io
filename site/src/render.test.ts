@@ -21,7 +21,7 @@ describe('static landing page content & renderer', () => {
   it('links all 6 PDF decks to the docs repository latest release', () => {
     const html = renderPage(SITE_CONTENT);
     for (const filename of EXPECTED_PDF_NAMES) {
-      const expectedUrl = `https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/${filename}`;
+      const expectedUrl = `https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/${filename}`;
       expect(html).toContain(`href="${expectedUrl}"`);
     }
   });

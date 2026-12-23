@@ -2,7 +2,7 @@
 
 Companion public repository hosting the multilingual **Marp presentation decks** (`EN` / `RU` / `HE` RTL) and the static landing page (`site/`, deployed via GitHub Pages) for the main template repository:
 
-👉 **Live Landing Page:** [klimanovsky.github.io/agentic-legal-case-blueprint-docs](https://klimanovsky.github.io/agentic-legal-case-blueprint-docs/)
+👉 **Live Landing Page:** [agentic-legal-case-blueprint.github.io](https://agentic-legal-case-blueprint.github.io/)
 👉 **Main Template Repository:** [klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint)
 
 Separating presentations and site assets into this companion repository keeps the main GitHub Template 100% clean for legal case users.
@@ -15,8 +15,8 @@ All 6 PDFs are compiled from canonical English Markdown sources (`presentations/
 
 | Deck | English | Russian | Hebrew (RTL) |
 | :--- | :--- | :--- | :--- |
-| **Architecture Blueprint** | [architecture-blueprint-en.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/architecture-blueprint-en.pdf) | [architecture-blueprint-ru.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/architecture-blueprint-ru.pdf) | [architecture-blueprint-he.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/architecture-blueprint-he.pdf) |
-| **Israel LegalTech Boutique** | [israel-legaltech-boutique-en.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/israel-legaltech-boutique-en.pdf) | [israel-legaltech-boutique-ru.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/israel-legaltech-boutique-ru.pdf) | [israel-legaltech-boutique-he.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/israel-legaltech-boutique-he.pdf) |
+| **Architecture Blueprint** | [architecture-blueprint-en.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-en.pdf) | [architecture-blueprint-ru.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-ru.pdf) | [architecture-blueprint-he.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-he.pdf) |
+| **Israel LegalTech Boutique** | [israel-legaltech-boutique-en.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-en.pdf) | [israel-legaltech-boutique-ru.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-ru.pdf) | [israel-legaltech-boutique-he.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-he.pdf) |
 
 ---
 
