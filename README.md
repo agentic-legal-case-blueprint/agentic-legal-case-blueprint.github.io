@@ -42,6 +42,17 @@ python3 -m unittest discover -s tests -v
 
 To update translations after editing `presentations/*/en.md`, follow [`.agents/skills/sync-decks/SKILL.md`](.agents/skills/sync-decks/SKILL.md).
 
+### Static Landing Page (`site/`)
+
+Run the landing page locally or execute the full static verification pipeline (`tsc --noEmit` + `vitest` + `vite build` + `verify:dist`):
+
+```bash
+cd site
+npm install
+npm run dev      # local preview
+npm run check    # typecheck, unit tests, static build & dist smoke checks
+```
+
 ---
 
 ## Repository Layout
@@ -59,7 +70,7 @@ To update translations after editing `presentations/*/en.md`, follow [`.agents/s
 │   ├── LICENSE.md                   # CC BY 4.0 license for slides
 │   ├── tokens.css                   # Editable design tokens + local @font-face
 │   ├── theme.css                    # Slide layout + Hebrew RTL/BiDi engine
-│   ├── fonts/                       # Bundled open-source Noto Sans .woff2 (SIL OFL 1.1)
+│   ├── fonts/                       # Bundled Noto Sans, Noto Serif & Noto Sans Mono .woff2 (SIL OFL 1.1)
 │   ├── blueprint/{en,ru,he}.md      # Architecture Blueprint deck (6 slides)
 │   └── israel-legaltech/{en,ru,he}.md # Israeli Boutique LegalTech deck (6 slides)
 ├── site/                            # Static landing page (Vite + TypeScript + Tailwind CSS + Vitest)
