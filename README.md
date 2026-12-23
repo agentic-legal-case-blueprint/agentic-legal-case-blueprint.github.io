@@ -5,7 +5,7 @@ Companion public repository hosting the multilingual **Marp presentation decks**
 👉 **Live Landing Page:** [agentic-legal-case-blueprint.github.io](https://agentic-legal-case-blueprint.github.io/)
 👉 **Main Template Repository:** [klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint)
 
-Separating presentations and site assets into this companion repository keeps the main GitHub Template 100% clean for legal case users.
+Separating presentations and site assets into this companion repository keeps the main GitHub Template free of files a real case does not need.
 
 ---
 
