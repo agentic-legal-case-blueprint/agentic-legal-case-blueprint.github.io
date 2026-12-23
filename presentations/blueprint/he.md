@@ -24,7 +24,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 
 | שכבה | תשתית | תפקיד ואחריות במערך |
 | :--- | :--- | :--- |
-| **שכבה 1 — כספת מקורות** | `Google Drive` | שמירת קובצי `PDF` מקוריים עם חותמות, סריקות, תמונות והקלטות במזהה אחיד (`YYYY-MM-DD_M42_Decision.pdf`). גישה מהנייד ושיתוף פשוט עם עורך הדין. |
+| **שכבה 1 — כספת מקורות** | `Google Drive` | שמירת קובצי `PDF` מקוריים עם חותמות, סריקות, תמונות והקלטות בכל שם קובץ, תיקייה אחת לכל תיק. גישה מהנייד ושיתוף פשוט עם עורך הדין. |
 | **שכבה 2 — תיקים מבודדים** | `Private GitHub` (`cases/<slug>/`) | לכל תיק תיקייה עצמאית: `CASE_PROFILE.md`, `sources_md/` לתמלול מלא (`<!-- page: N -->`), `cards/` לכרטיסיות `YAML`, `facts.yaml` לטענות ולסתירות, `drafts/` לטיוטות (`git diff`), ו-`registry.csv` ו-`TIMELINE.md` שנוצרים בסקריפט. |
 | **שכבה 3 — שכבת סוכנים** | `AGENTS.md` + `.agents/` + `.githooks/` | מיומנויות `SKILL.md`, תפקידים מבודדים ומאמת דטרמיניסטי (`verify_repo.py`). פועל עם `Antigravity`, `Claude Code`, `Codex`, `Gemini CLI`, `Cursor` או `LLM` מקומי. |
 

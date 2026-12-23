@@ -91,7 +91,7 @@ export const SITE_CONTENT: SiteContent = {
       title: 'Google Drive',
       summary: 'Original stamped PDFs, scans, photos, and hearing audio.',
       details: [
-        'Unified naming: YYYY-MM-DD_DOCID_Title.pdf',
+        'One folder per case, any file names',
         'Mobile access and easy sharing with counsel',
         'Case binaries stay out of Git',
       ],

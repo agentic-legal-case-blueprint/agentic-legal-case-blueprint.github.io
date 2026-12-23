@@ -21,7 +21,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 
 ```text
 [Layer 1: Google Drive — Original Documents]
-  • Original stamped PDFs, scans, photos, audio (Unified ID: YYYY-MM-DD_M42_Decision.pdf)
+  • Original stamped PDFs, scans, photos, audio (any file names, one folder per case)
   • Mobile access & easy sharing with legal counsel
           │
           ▼  (Skill `case-intake`: 4-page PDF batches + AI transcription + cross-check with the PDF)
