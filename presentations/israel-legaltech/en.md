@@ -53,7 +53,7 @@ footer: "© 2026 Leonid Klimanovsky · AT/60/24 (Sept 18, 2026) · [github.com/k
 
 ## 3. Ethics & Compliance: Opinion `AT/60/24` (Updated Sept 18, 2026)
 
-The Israel Bar Association National Ethics Committee updated Opinion **`את/60/24`**, establishing binding professional expectations (non-compliance creates a presumption of an ethical violation):
+The Israel Bar Association National Ethics Committee updated Opinion **AT/60/24** (את/60/24), establishing binding professional expectations (non-compliance creates a presumption of an ethical violation):
 
 1. **Closed AI Contours Only for Client Data:** Uploading restricted client information (**`מידע מוגבל`**) to open consumer AI tools is prohibited without prior, explicit, and specific informed client consent (a generic engagement-letter clause is insufficient). Use business/enterprise tiers (**Team / Business / Enterprise**) with contractual zero-training guarantees.
 2. **Zero Tolerance for Unverified Citations (Sec. 35):** No filing, factual claim, or legal precedent generated or surfaced by AI may be submitted to a court without personal verification against the primary source by the lawyer.
@@ -79,6 +79,6 @@ The Israel Bar Association National Ethics Committee updated Opinion **`את/60/
 1. **Tool & Privacy Audit (Week 1):** Inventory every AI tool used in the office; classify each as *closed* (contractual ZDR / no training) or *open*, and ban open tools for restricted client records.
 2. **Connect the Closed Contour (Week 2):** Provision a business AI tier (**Claude Team** / **ChatGPT Business**) and activate official MCP connectors for **Odcanit** (`ai.od.co.il/mcp`) and **Nevo** (`stream.nevo.co.il/mcp/nevo`).
 3. **Standardize 3 Core Office Skills (Week 3):** Encode repeatable templates—*Judicial Order Summary*, *Hebrew Precedent Research Brief*, and *Contract Risk Review*—so every lawyer gets consistent, citation-backed output.
-4. **Policy & Engagement Alignment (Week 4):** Adopt a concise internal verification protocol aligned with **`את/60/24`** (primary-source sign-off checklist) and update client engagement language where needed.
+4. **Policy & Engagement Alignment (Week 4):** Adopt a concise internal verification protocol aligned with **AT/60/24** (primary-source sign-off checklist) and update client engagement language where needed.
 
 > **Source & License:** [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) · © 2026 Leonid Klimanovsky (`CC BY 4.0`). Informational architecture overview only—not formal legal or ethics advice.
