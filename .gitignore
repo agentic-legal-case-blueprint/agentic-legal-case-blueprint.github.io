@@ -1,0 +1,10 @@
+# Local Marp PDF build outputs (published via GitHub Releases, never committed)
+dist/
+*.pdf
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]

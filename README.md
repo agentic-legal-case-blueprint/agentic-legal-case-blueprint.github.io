@@ -1,0 +1,72 @@
+# Agentic Legal Case Blueprint — Presentations & Docs Site
+
+Companion public repository hosting the multilingual **Marp presentation decks** (`EN` / `RU` / `HE` RTL) and upcoming static landing page (`site/`) for the main template repository:
+
+👉 **Main Template Repository:** [klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint)
+
+Separating presentations and site assets into this companion repository keeps the main GitHub Template 100% clean for legal case users.
+
+---
+
+## Presentations (Auto-Built PDFs)
+
+All 6 PDFs are compiled from canonical English Markdown sources (`presentations/*/en.md`) using decoupled design tokens (`presentations/tokens.css` + `presentations/theme.css`) and bundled offline `.woff2` fonts, then published automatically to GitHub Releases on every version tag:
+
+| Deck | English | Russian | Hebrew (RTL) |
+| :--- | :--- | :--- | :--- |
+| **Architecture Blueprint** | [architecture-blueprint-en.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/architecture-blueprint-en.pdf) | [architecture-blueprint-ru.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/architecture-blueprint-ru.pdf) | [architecture-blueprint-he.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/architecture-blueprint-he.pdf) |
+| **Israel LegalTech Boutique** | [israel-legaltech-boutique-en.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/israel-legaltech-boutique-en.pdf) | [israel-legaltech-boutique-ru.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/israel-legaltech-boutique-ru.pdf) | [israel-legaltech-boutique-he.pdf](https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download/israel-legaltech-boutique-he.pdf) |
+
+---
+
+## Local Build & Synchronization
+
+Build any deck locally into `dist/` (gitignored):
+
+```bash
+mkdir -p dist
+npx --yes @marp-team/marp-cli \
+  --theme-set presentations/tokens.css \
+  --theme-set presentations/theme.css \
+  --allow-local-files --pdf \
+  presentations/blueprint/en.md \
+  -o dist/architecture-blueprint-en.pdf
+```
+
+Run structural parity, RTL, attribution, and font verification tests:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+To update translations after editing `presentations/*/en.md`, follow [`.agents/skills/sync-decks/SKILL.md`](.agents/skills/sync-decks/SKILL.md).
+
+---
+
+## Repository Layout
+
+```text
+.
+├── AGENTS.md                        # SSoT & sync-decks operating rules
+├── LICENSE                          # MIT License (tooling & workflows)
+├── .agents/skills/sync-decks/       # Multilingual Marp deck sync skill
+├── .github/workflows/build-decks.yml # Automated PDF builds & GitHub Releases
+├── presentations/
+│   ├── LICENSE.md                   # CC BY 4.0 license for slides
+│   ├── tokens.css                   # Editable design tokens + local @font-face
+│   ├── theme.css                    # Slide layout + Hebrew RTL/BiDi engine
+│   ├── fonts/                       # Bundled open-source Noto Sans .woff2 (SIL OFL 1.1)
+│   ├── blueprint/{en,ru,he}.md      # Architecture Blueprint deck (6 slides)
+│   └── israel-legaltech/{en,ru,he}.md # Israeli Boutique LegalTech deck (6 slides)
+├── site/                            # Placeholder for future GitHub Pages landing page
+└── tests/
+    └── test_presentations_parity.py # Deck parity, RTL, attribution & font checks
+```
+
+---
+
+## License
+
+* **Tooling, workflows & scripts:** **MIT License** — see [`LICENSE`](LICENSE).
+* **Presentation decks (`presentations/`):** **Creative Commons Attribution 4.0 International (CC BY 4.0)** — © 2026 Leonid Klimanovsky — see [`presentations/LICENSE.md`](presentations/LICENSE.md).
+* **Bundled fonts (`presentations/fonts/`):** **SIL Open Font License 1.1** — see [`presentations/fonts/OFL.txt`](presentations/fonts/OFL.txt).
