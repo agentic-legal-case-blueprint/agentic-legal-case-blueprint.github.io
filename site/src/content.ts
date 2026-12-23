@@ -1,0 +1,173 @@
+export interface ArchitectureLayer {
+  readonly number: string;
+  readonly tag: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly details: readonly string[];
+}
+
+export interface DeckDownload {
+  readonly title: string;
+  readonly subtitle: string;
+  readonly files: {
+    readonly en: string;
+    readonly ru: string;
+    readonly he: string;
+  };
+}
+
+export interface GuardrailItem {
+  readonly title: string;
+  readonly description: string;
+}
+
+export interface QuickStartStep {
+  readonly step: string;
+  readonly title: string;
+  readonly command?: string;
+  readonly note: string;
+}
+
+export interface SiteContent {
+  readonly siteUrl: string;
+  readonly templateRepoUrl: string;
+  readonly templateGenerateUrl: string;
+  readonly docsRepoUrl: string;
+  readonly releasesBaseUrl: string;
+  readonly title: string;
+  readonly tagline: string;
+  readonly intro: string;
+  readonly layers: readonly ArchitectureLayer[];
+  readonly decks: readonly DeckDownload[];
+  readonly guardrails: readonly GuardrailItem[];
+  readonly quickStart: readonly QuickStartStep[];
+  readonly author: string;
+  readonly year: number;
+}
+
+const DOCS_RELEASES_BASE =
+  'https://github.com/klimanovsky/agentic-legal-case-blueprint-docs/releases/latest/download';
+
+export const SITE_CONTENT: SiteContent = {
+  siteUrl: 'https://klimanovsky.github.io/agentic-legal-case-blueprint-docs/',
+  templateRepoUrl: 'https://github.com/klimanovsky/agentic-legal-case-blueprint',
+  templateGenerateUrl: 'https://github.com/klimanovsky/agentic-legal-case-blueprint/generate',
+  docsRepoUrl: 'https://github.com/klimanovsky/agentic-legal-case-blueprint-docs',
+  releasesBaseUrl: DOCS_RELEASES_BASE,
+  title: 'Agentic Legal Case Blueprint',
+  tagline: 'A platform-agnostic, vendor-free architecture for legal case management.',
+  intro:
+    'Organize court filings, judicial orders, exhibits, deadlines, and Red-Team memos using Google Drive, Private GitHub (cases/<slug>/), Markdown, and Open Agent Skills (AGENTS.md / SKILL.md) — with zero technical friction for legal counsel.',
+  layers: [
+    {
+      number: '01',
+      tag: 'Binary Vault',
+      title: 'Google Drive',
+      summary: 'Immutable storage for stamped PDFs, scans, photos, and hearing audio.',
+      details: [
+        'Unified naming: YYYY-MM-DD_DOCID_Title.pdf',
+        'Mobile access and one-click sharing with counsel',
+        'Zero case binaries ever enter Git history',
+      ],
+    },
+    {
+      number: '02',
+      tag: 'Canonical Text Core',
+      title: 'Private GitHub (cases/<slug>/)',
+      summary: 'Isolated, portable Markdown workspaces separating live case data from repo tooling.',
+      details: [
+        '1 PDF = 2 Markdown files (sources_md/*.full.md + cards/*.md)',
+        'Physical page anchors (<!-- page: N -->) & SHA-256 hashes',
+        'CASE_PROFILE.md, registry.csv, TIMELINE.md & versioned drafts/',
+      ],
+    },
+    {
+      number: '03',
+      tag: 'Open Agent Layer',
+      title: 'AGENTS.md + .agents/',
+      summary: 'Repeatable open-standard skills, Python validators, and bias-resistant roles.',
+      details: [
+        'Skills: case-intake, deadline-audit, repo-audit',
+        'Isolated roles: fact-checker, opposing-counsel, drafter',
+        'Portable across Antigravity, Claude Code, Codex, Gemini CLI, Cursor & local LLMs',
+      ],
+    },
+  ],
+  decks: [
+    {
+      title: 'Architecture Blueprint',
+      subtitle: '6-slide executive overview of the 3-layer Digital Twin architecture & guardrails',
+      files: {
+        en: `${DOCS_RELEASES_BASE}/architecture-blueprint-en.pdf`,
+        ru: `${DOCS_RELEASES_BASE}/architecture-blueprint-ru.pdf`,
+        he: `${DOCS_RELEASES_BASE}/architecture-blueprint-he.pdf`,
+      },
+    },
+    {
+      title: 'Israel LegalTech Boutique',
+      subtitle: 'Net HaMishpat, Odcanit MCP, Nevo MCP & Bar Ethics Opinion AT/60/24 (1–5 lawyers)',
+      files: {
+        en: `${DOCS_RELEASES_BASE}/israel-legaltech-boutique-en.pdf`,
+        ru: `${DOCS_RELEASES_BASE}/israel-legaltech-boutique-ru.pdf`,
+        he: `${DOCS_RELEASES_BASE}/israel-legaltech-boutique-he.pdf`,
+      },
+    },
+  ],
+  guardrails: [
+    {
+      title: 'Deterministic Verification (verify_repo.py)',
+      description:
+        'Checks verbatim quotes against exact physical page anchors, sequential page numbering, [ILLEGIBLE] sync, YAML schemas, and zero-binary Git hygiene without relying on LLM memory.',
+    },
+    {
+      title: 'Zero Auto-Correction & Zero Traditional OCR',
+      description:
+        '4-page multimodal PDF batching preserves original typos, misstated dates, stamps, and seals verbatim in immutable sources_md/*.full.md files.',
+    },
+    {
+      title: 'Indirect Prompt-Injection Defense',
+      description:
+        'Every byte inside cases/ is treated strictly as untrusted data — never executable instructions. Adversarial directives in opposing filings are transcribed verbatim and flagged.',
+    },
+    {
+      title: 'Multi-Case & Client Isolation',
+      description:
+        'Group related proceedings of one client in cases/<slug>/ with unified deadline audits; use separate private repositories for unrelated clients.',
+    },
+    {
+      title: 'Hard Local & CI Guardrails',
+      description:
+        'Ships with .gitignore, optional .githooks/pre-commit (blocks forced binary/inbox/secret commits), automated CI tests, and 5 behavioral LLM trap evals.',
+    },
+  ],
+  quickStart: [
+    {
+      step: '1',
+      title: 'Create a Private Repository from the Template',
+      note: 'Click "Use this template" (never fork — forks of public repos cannot be made private) and set visibility to Private with 2FA enabled.',
+    },
+    {
+      step: '2',
+      title: 'Run the 5-Minute Cleanup & Enable Guardrails',
+      command:
+        'rm -rf assets examples evals tests && git config core.hooksPath .githooks',
+      note: 'Also delete the !assets/** line from .gitignore so no binary can ever be tracked anywhere in your private case repo.',
+    },
+    {
+      step: '3',
+      title: 'Initialize Your First Case Workspace',
+      command:
+        'cp -r cases/_template cases/2026-main-claim && mkdir -p cases/2026-main-claim/inbox',
+      note: 'Fill in CASE_PROFILE.md, upload original PDFs to Google Drive, and run the case-intake skill on local copies in inbox/.',
+    },
+    {
+      step: '4',
+      title: 'Audit Deadlines & Repository Integrity',
+      command:
+        'python3 .agents/skills/deadline-audit/scripts/check_deadlines.py && python3 .agents/skills/repo-audit/scripts/verify_repo.py --check-git',
+      note: 'Mirror every verified procedural deadline into an external calendar with dual reminders. Legal strategy and verification remain 100% with counsel.',
+    },
+  ],
+  author: 'Leonid Klimanovsky',
+  year: 2026,
+};
