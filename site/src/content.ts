@@ -81,19 +81,19 @@ export const SITE_CONTENT: SiteContent = {
     'https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io',
   releasesBaseUrl: DOCS_RELEASES_BASE,
   title: 'Agentic Legal Case Blueprint',
-  tagline: 'A platform-agnostic, vendor-free architecture for legal case management.',
+  tagline: 'A client-side system for organizing your own court cases. It is not a compliance framework for law firms.',
   intro:
-    'Organize court filings, judicial orders, exhibits, and Red-Team memos using Google Drive, Private GitHub (cases/<slug>/), Markdown, and Open Agent Skills (AGENTS.md / SKILL.md) — with zero technical friction for legal counsel.',
+    'Organize court filings, judicial orders, exhibits, and working drafts using Google Drive, Private GitHub (cases/<slug>/), Markdown, and Open Agent Skills (AGENTS.md / SKILL.md). Your lawyer gets facts with page references and links to the PDFs.',
   layers: [
     {
       number: '01',
       tag: 'Binary Vault',
       title: 'Google Drive',
-      summary: 'Immutable storage for stamped PDFs, scans, photos, and hearing audio.',
+      summary: 'Original stamped PDFs, scans, photos, and hearing audio.',
       details: [
         'Unified naming: YYYY-MM-DD_DOCID_Title.pdf',
-        'Mobile access and one-click sharing with counsel',
-        'Zero case binaries ever enter Git history',
+        'Mobile access and easy sharing with counsel',
+        'Case binaries stay out of Git',
       ],
     },
     {
@@ -104,16 +104,16 @@ export const SITE_CONTENT: SiteContent = {
       details: [
         '1 PDF = 2 Markdown files (sources_md/*.full.md + cards/*.md)',
         'Physical page anchors (<!-- page: N -->) & SHA-256 hashes',
-        'CASE_PROFILE.md, registry.csv, TIMELINE.md & versioned drafts/',
+        'facts.yaml for contradictions; generated registry.csv & TIMELINE.md',
       ],
     },
     {
       number: '03',
       tag: 'Open Agent Layer',
       title: 'AGENTS.md + .agents/',
-      summary: 'Repeatable open-standard skills, Python validators, and bias-resistant roles.',
+      summary: 'Repeatable open-standard skills, Python validators, and context-isolated roles.',
       details: [
-        'Skills: case-intake, repo-audit',
+        'Skills: case-intake, case-facts, repo-audit',
         'Isolated roles: fact-checker, opposing-counsel, drafter',
         'Portable across Antigravity, Claude Code, Codex, Gemini CLI, Cursor & local LLMs',
       ],
@@ -122,7 +122,7 @@ export const SITE_CONTENT: SiteContent = {
   decks: [
     {
       title: 'Architecture Blueprint',
-      subtitle: '6-slide executive overview of the 3-layer Digital Twin architecture & guardrails',
+      subtitle: '6-slide executive overview of the 3-layer architecture & guardrails',
       files: {
         en: `${DOCS_RELEASES_BASE}/architecture-blueprint-en.pdf`,
         ru: `${DOCS_RELEASES_BASE}/architecture-blueprint-ru.pdf`,
@@ -192,12 +192,12 @@ export const SITE_CONTENT: SiteContent = {
     {
       title: 'Deterministic Verification (verify_repo.py)',
       description:
-        'Checks verbatim quotes against exact physical page anchors, sequential page numbering, [ILLEGIBLE] sync, YAML schemas, and zero-binary Git hygiene without relying on LLM memory.',
+        'Checks page citations and quotes against the transcription of the cited physical page, sequential page numbering, [ILLEGIBLE] sync, YAML schemas, and that no case binaries are in Git. It is a script, not an AI judgment.',
     },
     {
-      title: 'Zero Auto-Correction & Zero Traditional OCR',
+      title: 'AI Transcription Checked Against the PDF (cross_check.py)',
       description:
-        '4-page multimodal PDF batching preserves original typos, misstated dates, stamps, and seals verbatim in immutable sources_md/*.full.md files.',
+        'AI transcribes the PDF in 4-page batches and keeps source typos. A second reading (text layer or OCR) then compares every number and lists the pages a person should check.',
     },
     {
       title: 'Indirect Prompt-Injection Defense',
@@ -223,10 +223,10 @@ export const SITE_CONTENT: SiteContent = {
     },
     {
       step: '2',
-      title: 'Run the 5-Minute Cleanup & Enable Guardrails',
+      title: 'Clean Up & Enable Guardrails',
       command:
         'rm -rf examples evals tests && git config core.hooksPath .githooks',
-      note: 'Removes demo/test folders and enables the local pre-commit hook (.gitignore already blocks all binaries and inbox/ with zero exceptions).',
+      note: 'If you want to try the sample case in examples/, do it first. This removes the demo and test folders and enables the local pre-commit hook (.gitignore already blocks all binaries and inbox/ with zero exceptions).',
     },
     {
       step: '3',
@@ -240,7 +240,7 @@ export const SITE_CONTENT: SiteContent = {
       title: 'Check Citations & Repository Integrity',
       command:
         'python3 .agents/skills/repo-audit/scripts/verify_repo.py --check-git',
-      note: 'Checks every page citation and the quotes next to it in cards and drafts. Legal strategy and verification remain 100% with counsel.',
+      note: 'Checks every page citation and the quotes next to it in cards and drafts. Legal strategy and verification remain with counsel.',
     },
   ],
   author: 'Leonid Klimanovsky',
