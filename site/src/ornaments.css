@@ -1,0 +1,51 @@
+/* Vellum ornaments. Pure CSS; remove the import in styles.css to disable.
+   Decorative pseudo-elements only: no text, links, or content are changed. */
+main > section:first-child {
+  background-image:
+    repeating-linear-gradient(to bottom, rgba(53,70,109,.26) 0 1px, transparent 1px 40px),
+    radial-gradient(ellipse at 100% 0, rgba(217,177,102,.12), transparent 65%);
+}
+main > section:first-child::before {
+  content: "§";
+  position: absolute;
+  inset-inline-end: .02em; top: 50%; transform: translateY(-50%);
+  font-family: "Noto Serif", "Noto Serif Hebrew", serif;
+  font-size: 25rem; font-weight: 700; line-height: 1;
+  color: #d9b166; opacity: .065; pointer-events: none; z-index: 0;
+}
+main > section:first-child::after {
+  content: ""; position: absolute; inset-inline: 0; top: 0; height: 4px;
+  background: linear-gradient(to right, #d9b166 0 96px, #35466d 96px);
+  pointer-events: none;
+}
+main > section:first-child h1::before {
+  content: ""; display: block; width: 80px; height: 6px;
+  border-top: 3px solid #d9b166; border-bottom: 1px solid #d9b166; margin-bottom: .5em;
+}
+main section[id] h2::after {
+  content: ""; display: block; height: 2px; width: 64px; margin-top: .8rem;
+  background: linear-gradient(to right, #8a2a2a 0 24px, #d8d1c0 24px);
+}
+#architecture article { position: relative; overflow: hidden; border-top: 3px solid #8a2a2a; }
+#architecture article > div > span:first-child { border: 1px solid #d8d1c0; padding: .2rem .4rem; background: #f0ebdf; }
+#architecture article li > span:first-child { color: #8a2a2a; font-weight: 700; }
+#presentations th { border-bottom: 3px solid #8a2a2a; }
+#presentations tbody td:first-child { border-inline-start: 3px solid #8a2a2a; }
+#quick-start ol > li > div > span {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; background: #1b2a4a; color: #fbf7ec;
+  border-radius: 3px; box-shadow: 0 2px 0 #8a2a2a;
+}
+#quick-start pre {
+  border-inline-start: 3px solid #8a2a2a;
+  background-image: linear-gradient(rgba(216,209,192,.23) 1px, transparent 1px),
+    linear-gradient(to right, rgba(216,209,192,.23) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+[dir="rtl"] main > section:first-child::after { background: linear-gradient(to left, #d9b166 0 96px, #35466d 96px); }
+[dir="rtl"] main section[id] h2::after { background: linear-gradient(to left, #8a2a2a 0 24px, #d8d1c0 24px); }
+@media (max-width: 639px) { main > section:first-child::before { font-size: 20rem; } }
+@media print {
+  main > section:first-child::before { display: none; }
+  main > section:first-child, #quick-start pre { background-image: none; }
+}
