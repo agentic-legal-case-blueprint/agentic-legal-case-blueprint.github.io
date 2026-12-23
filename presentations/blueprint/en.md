@@ -13,7 +13,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 
 **Google Drive + Private GitHub (`cases/<slug>/`) + Markdown + Open Agent Skills (`AGENTS.md` / `SKILL.md`)**
 
-> Designed to eliminate operational chaos across filings, judicial orders, deadlines, and exhibits—without vendor lock-in and with zero technical friction for legal counsel.
+> Designed to eliminate operational chaos across filings, judicial orders, and exhibits—without vendor lock-in and with zero technical friction for legal counsel.
 
 ---
 
@@ -26,9 +26,9 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
           │
           ▼  (Skill `case-intake`: 4-page PDF batches + multimodal AI reading)
 [Layer 2: Private GitHub — Isolated Case Workspaces (`cases/<case-slug>/`)]
-  ├── CASE_PROFILE.md -> Docket #, court, parties, Drive root & deadline rules
+  ├── CASE_PROFILE.md -> Docket #, court, parties & Drive root
   ├── sources_md/     -> Verbatim full text with physical page anchors (<!-- page: N -->)
-  ├── cards/          -> Structured YAML cards (summary, status, deadlines, verified quotes)
+  ├── cards/          -> Structured YAML cards (summary, status, verified quotes)
   ├── drafts/         -> Version-controlled working drafts & memos (`git diff`)
   └── registry.csv & TIMELINE.md -> Master flat index & case chronology
           │
@@ -49,7 +49,7 @@ Traditional OCR frequently breaks on stamped court scans, tables, and mixed-lang
    * 100% verbatim multimodal transcription in the original language—**zero auto-correction** (source typos and opponent errors are preserved).
    * Explicit physical page anchors (`<!-- page: N -->`) and inline markers (`[Stamp: ...]`, `[Seal: ...]`, `[Handwritten: ...]`, `[ILLEGIBLE]`).
 3. **Analytical Case Card (`cases/<slug>/cards/*.md`):**
-   * Machine-readable YAML frontmatter (`date`, `received_date`, `type`, `party`, `status`, `deadlines`, `drive_url`).
+   * Machine-readable YAML frontmatter (`date`, `received_date`, `type`, `party`, `status`, `drive_url`).
    * Key quotes cited strictly as `(M42, p. 3)` and verified character-for-character via `verify_repo.py` and `ripgrep` (`rg`).
 
 ---
@@ -63,8 +63,7 @@ All operational intelligence lives as plain text in the Control Plane and moves 
 | Component | Path | Responsibility |
 | :--- | :--- | :--- |
 | **`case-intake` Skill** | `.agents/skills/case-intake/` | Splits PDF, produces `.full.md` + YAML card in `cards/`, updates `registry.csv` & `TIMELINE.md` |
-| **`deadline-audit` Skill** | `.agents/skills/deadline-audit/` | Deterministically audits YAML `deadlines` across all `cases/*/` (or one `--case-dir`) |
-| **`repo-audit` Skill** | `.agents/skills/repo-audit/` | Verifies verbatim quotes on exact physical pages, `[ILLEGIBLE]` sync, schemas & zero-binary Git |
+| **`repo-audit` Skill** | `.agents/skills/repo-audit/` | Verifies citations & quotes in cards and drafts on exact physical pages, `[ILLEGIBLE]` sync, schemas & zero-binary Git |
 | **`fact-checker` Role** | `.agents/roles/fact-checker.md` | Case-scoped read-only search returning strictly verified facts, dates & page citations |
 | **`opposing-counsel` Role** | `.agents/roles/opposing-counsel.md` | Adversarial Red-Team reviewer attacking contradictions, gaps & weak claims |
 | **`drafter` Role** | `.agents/roles/drafter.md` | Compiles verified facts & Red-Team fixes into structured working memos in `drafts/` |
@@ -79,7 +78,7 @@ All operational intelligence lives as plain text in the Control Plane and moves 
 * **Template & Client Isolation:** Always start from GitHub's **Template Repository** (never fork). Group related proceedings of one client in `cases/<slug>/`; use separate private repos for unrelated clients.
 * **Closed AI & Prompt-Injection Defense:** Process case text strictly via Business/Enterprise ZDR tiers, opted-out APIs, or local LLMs. Every byte in `cases/` is treated as untrusted data—never executable instructions.
 * **Clear Division of Responsibility:**
-  * System handles **fact indexing, deadline tracking, and contradiction detection**; deadlines mirror to an external calendar.
+  * System handles **fact indexing and contradiction detection**.
   * Legal analysis, strategy, primary-source quote verification, and court filings remain **100% with legal counsel**.
 
 ---

@@ -83,7 +83,7 @@ export const SITE_CONTENT: SiteContent = {
   title: 'Agentic Legal Case Blueprint',
   tagline: 'A platform-agnostic, vendor-free architecture for legal case management.',
   intro:
-    'Organize court filings, judicial orders, exhibits, deadlines, and Red-Team memos using Google Drive, Private GitHub (cases/<slug>/), Markdown, and Open Agent Skills (AGENTS.md / SKILL.md) — with zero technical friction for legal counsel.',
+    'Organize court filings, judicial orders, exhibits, and Red-Team memos using Google Drive, Private GitHub (cases/<slug>/), Markdown, and Open Agent Skills (AGENTS.md / SKILL.md) — with zero technical friction for legal counsel.',
   layers: [
     {
       number: '01',
@@ -113,7 +113,7 @@ export const SITE_CONTENT: SiteContent = {
       title: 'AGENTS.md + .agents/',
       summary: 'Repeatable open-standard skills, Python validators, and bias-resistant roles.',
       details: [
-        'Skills: case-intake, deadline-audit, repo-audit',
+        'Skills: case-intake, repo-audit',
         'Isolated roles: fact-checker, opposing-counsel, drafter',
         'Portable across Antigravity, Claude Code, Codex, Gemini CLI, Cursor & local LLMs',
       ],
@@ -207,7 +207,7 @@ export const SITE_CONTENT: SiteContent = {
     {
       title: 'Multi-Case & Client Isolation',
       description:
-        'Group related proceedings of one client in cases/<slug>/ with unified deadline audits; use separate private repositories for unrelated clients.',
+        'Group related proceedings of one client in cases/<slug>/; use separate private repositories for unrelated clients.',
     },
     {
       title: 'Hard Local & CI Guardrails',
@@ -237,10 +237,10 @@ export const SITE_CONTENT: SiteContent = {
     },
     {
       step: '4',
-      title: 'Audit Deadlines & Repository Integrity',
+      title: 'Check Citations & Repository Integrity',
       command:
-        'python3 .agents/skills/deadline-audit/scripts/check_deadlines.py && python3 .agents/skills/repo-audit/scripts/verify_repo.py --check-git',
-      note: 'Mirror every verified procedural deadline into an external calendar with dual reminders. Legal strategy and verification remain 100% with counsel.',
+        'python3 .agents/skills/repo-audit/scripts/verify_repo.py --check-git',
+      note: 'Checks every page citation and the quotes next to it in cards and drafts. Legal strategy and verification remain 100% with counsel.',
     },
   ],
   author: 'Leonid Klimanovsky',

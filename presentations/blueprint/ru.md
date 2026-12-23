@@ -13,7 +13,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 
 **Google Drive + Private GitHub (`cases/<slug>/`) + Markdown + Open Agent Skills (`AGENTS.md` / `SKILL.md`)**
 
-> Устраняет хаос в ходатайствах, судебных определениях, сроках и доказательствах — без привязки к проприетарным платформам и без технического барьера для адвоката.
+> Устраняет хаос в ходатайствах, судебных определениях и доказательствах — без привязки к проприетарным платформам и без технического барьера для адвоката.
 
 ---
 
@@ -26,9 +26,9 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
           │
           ▼  (Скилл `case-intake`: батчи по 4 стр. + мультимодальное чтение ИИ)
 [Слой 2: Private GitHub — Изолированные дела (`cases/<case-slug>/`)]
-  ├── CASE_PROFILE.md -> № дела, суд, стороны, корень Drive и правила сроков
+  ├── CASE_PROFILE.md -> № дела, суд, стороны и корень Drive
   ├── sources_md/     -> Дословный полный текст с якорями страниц (<!-- page: N -->)
-  ├── cards/          -> YAML-карточки (резюме, статус, сроки, проверенные цитаты)
+  ├── cards/          -> YAML-карточки (резюме, статус, проверенные цитаты)
   ├── drafts/         -> Версионируемые черновики и заметки (`git diff`)
   └── registry.csv & TIMELINE.md -> Единый реестр и хронология дела
           │
@@ -51,7 +51,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
    * 100% дословная мультимодальная расшифровка на языке оригинала — **без автокоррекции** (опечатки и ошибки оппонента сохраняются).
    * Явные якоря физических страниц (`<!-- page: N -->`) и пометки артефактов (`[Stamp: ...]`, `[Seal: ...]`, `[Handwritten: ...]`, `[ILLEGIBLE]`).
 3. **Аналитическая карточка (`cases/<slug>/cards/*.md`):**
-   * Машиночитаемый YAML-заголовок (`date`, `received_date`, `type`, `party`, `status`, `deadlines`, `drive_url`).
+   * Машиночитаемый YAML-заголовок (`date`, `received_date`, `type`, `party`, `status`, `drive_url`).
    * Ключевые цитаты со строгими ссылками `(M42, p. 3)`, посимвольно сверенные через `verify_repo.py` и `ripgrep` (`rg`).
 
 ---
@@ -65,8 +65,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 | Компонент | Путь | Зона ответственности |
 | :--- | :--- | :--- |
 | **Скилл `case-intake`** | `.agents/skills/case-intake/` | Делит PDF, создаёт `.full.md` + карточку в `cards/`, обновляет `registry.csv` и `TIMELINE.md` |
-| **Скилл `deadline-audit`** | `.agents/skills/deadline-audit/` | Детерминированный аудит `deadlines` по всем `cases/*/` (или одному `--case-dir`) |
-| **Скилл `repo-audit`** | `.agents/skills/repo-audit/` | Проверяет цитаты на точных физических страницах, `[ILLEGIBLE]`, YAML и чистоту Git |
+| **Скилл `repo-audit`** | `.agents/skills/repo-audit/` | Проверяет ссылки и цитаты в карточках и черновиках на точных физических страницах, `[ILLEGIBLE]`, YAML и чистоту Git |
 | **Роль `fact-checker`** | `.agents/roles/fact-checker.md` | Read-only поиск в рамках активного дела: только факты, даты и номера страниц |
 | **Роль `opposing-counsel`** | `.agents/roles/opposing-counsel.md` | Состязательный Red-Team ревьюер: вскрывает противоречия, пробелы и слабые аргументы |
 | **Роль `drafter`** | `.agents/roles/drafter.md` | Собирает проверенные факты и правки Red-Team в структурированные черновики в `drafts/` |
@@ -81,7 +80,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 * **Шаблон и изоляция клиентов:** всегда стартуйте через **Template Repository** (не форк). Связанные дела одного доверителя живут в `cases/<slug>/`; разные клиенты — в отдельных приватных репо.
 * **Закрытый ИИ и защита от Prompt Injection:** только Business/Enterprise (ZDR), API без обучения или локальные LLM. Любой текст в `cases/` — строго untrusted data, никогда не инструкции.
 * **Разделение ответственности:**
-  * Система отвечает за **индексацию фактов, контроль сроков и поиск противоречий**; дедлайны дублируются в календарь.
+  * Система отвечает за **индексацию фактов и поиск противоречий**.
   * Правовая оценка, стратегия, сверка цитат и подача в суд остаются **на 100% за адвокатом**.
 
 ---
