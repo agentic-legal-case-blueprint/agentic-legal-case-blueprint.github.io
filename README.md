@@ -1,7 +1,8 @@
 # Agentic Legal Case Blueprint — Presentations & Docs Site
 
-Companion public repository hosting the multilingual **Marp presentation decks** (`EN` / `RU` / `HE` RTL) and upcoming static landing page (`site/`) for the main template repository:
+Companion public repository hosting the multilingual **Marp presentation decks** (`EN` / `RU` / `HE` RTL) and the static landing page (`site/`, deployed via GitHub Pages) for the main template repository:
 
+👉 **Live Landing Page:** [klimanovsky.github.io/agentic-legal-case-blueprint-docs](https://klimanovsky.github.io/agentic-legal-case-blueprint-docs/)
 👉 **Main Template Repository:** [klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint)
 
 Separating presentations and site assets into this companion repository keeps the main GitHub Template 100% clean for legal case users.
@@ -50,7 +51,9 @@ To update translations after editing `presentations/*/en.md`, follow [`.agents/s
 ├── AGENTS.md                        # SSoT & sync-decks operating rules
 ├── LICENSE                          # MIT License (tooling & workflows)
 ├── .agents/skills/sync-decks/       # Multilingual Marp deck sync skill
-├── .github/workflows/build-decks.yml # Automated PDF builds & GitHub Releases
+├── .github/workflows/
+│   ├── build-decks.yml              # Automated PDF builds & GitHub Releases
+│   └── deploy-pages.yml             # Static site tests, build & GitHub Pages deploy
 ├── presentations/
 │   ├── LICENSE.md                   # CC BY 4.0 license for slides
 │   ├── tokens.css                   # Editable design tokens + local @font-face
@@ -58,7 +61,7 @@ To update translations after editing `presentations/*/en.md`, follow [`.agents/s
 │   ├── fonts/                       # Bundled open-source Noto Sans .woff2 (SIL OFL 1.1)
 │   ├── blueprint/{en,ru,he}.md      # Architecture Blueprint deck (6 slides)
 │   └── israel-legaltech/{en,ru,he}.md # Israeli Boutique LegalTech deck (6 slides)
-├── site/                            # Placeholder for future GitHub Pages landing page
+├── site/                            # Static landing page (Vite + TypeScript + Tailwind CSS + Vitest)
 └── tests/
     └── test_presentations_parity.py # Deck parity, RTL, attribution & font checks
 ```
