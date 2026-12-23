@@ -280,7 +280,7 @@ export function renderPage(content: SiteContent): string {
       <section class="py-10">
         <p class="text-xs leading-relaxed text-muted">
           <strong class="font-semibold text-secondary">Legal &amp; Ethics Notice:</strong>
-          This blueprint, scripts, and presentations are provided strictly for informational and document-organization purposes and do not constitute legal advice. Every quote, date, and legal citation must be verified directly against primary court records by a human or licensed legal counsel.
+          This blueprint, scripts, and presentations are provided strictly for informational and document-organization purposes and do not constitute legal advice. Every quote, date, and legal citation must be verified directly against primary court records by you or your lawyer.
         </p>
       </section>
     </main>

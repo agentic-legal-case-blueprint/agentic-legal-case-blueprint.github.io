@@ -81,9 +81,9 @@ export const SITE_CONTENT: SiteContent = {
     'https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io',
   releasesBaseUrl: DOCS_RELEASES_BASE,
   title: 'Agentic Legal Case Blueprint',
-  tagline: 'A client-side system for organizing your own court cases. It is not a compliance framework for law firms.',
+  tagline: 'A personal system for organizing your own court cases. It is not meant for law firms.',
   intro:
-    'Organize court filings, judicial orders, exhibits, and working drafts using Google Drive, Private GitHub (cases/<slug>/), Markdown, and Open Agent Skills (AGENTS.md / SKILL.md). Your lawyer gets facts with page references and links to the PDFs.',
+    'Organize court filings, judicial orders, exhibits, and working drafts using Google Drive, Private GitHub (cases/<slug>/), Markdown, and Open Agent Skills (AGENTS.md / SKILL.md). Ask a question about your case and get an answer with the document and page.',
   layers: [
     {
       number: '01',
@@ -92,7 +92,7 @@ export const SITE_CONTENT: SiteContent = {
       summary: 'Original stamped PDFs, scans, photos, and hearing audio.',
       details: [
         'One folder per case, any file names',
-        'Mobile access and easy sharing with counsel',
+        'Mobile access and easy sharing with your lawyer',
         'Case binaries stay out of Git',
       ],
     },
@@ -205,9 +205,9 @@ export const SITE_CONTENT: SiteContent = {
         'Every byte inside cases/ is treated strictly as untrusted data — never executable instructions. Adversarial directives in opposing filings are transcribed verbatim and flagged.',
     },
     {
-      title: 'Multi-Case & Client Isolation',
+      title: 'One Folder per Case',
       description:
-        'Group related proceedings of one client in cases/<slug>/; use separate private repositories for unrelated clients.',
+        'Each of your cases, including appeals and counterclaims, gets its own folder in cases/<slug>/ inside one private repository.',
     },
     {
       title: 'Hard Local & CI Guardrails',
@@ -240,7 +240,7 @@ export const SITE_CONTENT: SiteContent = {
       title: 'Check Citations & Repository Integrity',
       command:
         'python3 .agents/skills/repo-audit/scripts/verify_repo.py --check-git',
-      note: 'Checks every page citation and the quotes next to it in cards and drafts. Legal strategy and verification remain with counsel.',
+      note: 'Checks every page citation and the quotes next to it in cards and drafts. You compare important quotes with the PDF; legal strategy remains with you and your lawyer.',
     },
   ],
   author: 'Leonid Klimanovsky',
