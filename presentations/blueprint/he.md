@@ -14,7 +14,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 
 **`Google Drive` + `Private GitHub` (`cases/<slug>/`) + `Markdown` + `Open Agent Skills` (`AGENTS.md` / `SKILL.md`)**
 
-> נבנה כדי למנוע כאוס תפעולי בכתבי טענות, החלטות שיפוטיות, מועדים ונספחים — ללא תלות בספק יחיד ועם אפס חיכוך טכני לעורך הדין.
+> נבנה כדי למנוע כאוס תפעולי בכתבי טענות, החלטות שיפוטיות ונספחים — ללא תלות בספק יחיד ועם אפס חיכוך טכני לעורך הדין.
 
 ---
 
@@ -43,7 +43,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
    * תמלול רב-מודאלי מלא בשפת המקור — **ללא תיקון שגיאות אוטומטי** (שגיאות כתיב וטעויות של הצד שכנגד נשמרות במדויק).
    * עוגני עמוד פיזי מפורשים (`<!-- page: N -->`) וסימון חותמות וכתב יד (`[Stamp: ...]`, `[Seal: ...]`, `[Handwritten: ...]`, `[ILLEGIBLE]`).
 3. **כרטיסיית ניתוח (`cases/<slug>/cards/*.md`):**
-   * מטא-דאטה מובנה ב-`YAML` (`date`, `received_date`, `type`, `party`, `status`, `deadlines`, `drive_url`).
+   * מטא-דאטה מובנה ב-`YAML` (`date`, `received_date`, `type`, `party`, `status`, `drive_url`).
    * ציטוטים מרכזיים בהפניה מדויקת `(M42, p. 3)` ומאומתים תו-אחר-תו באמצעות `verify_repo.py` ו-`ripgrep` (`rg`).
 
 ---
@@ -57,8 +57,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 | רכיב | נתיב | אחריות |
 | :--- | :--- | :--- |
 | **מיומנות `case-intake`** | `.agents/skills/case-intake/` | מפצל `PDF`, מפיק `.full.md` וכרטיסייה ב-`cards/`, ומעדכן `registry.csv` ו-`TIMELINE.md` |
-| **מיומנות `deadline-audit`** | `.agents/skills/deadline-audit/` | מנתח דטרמיניסטית `deadlines` בכל התיקים ב-`cases/*/` (או בתיק בודד `--case-dir`) |
-| **מיומנות `repo-audit`** | `.agents/skills/repo-audit/` | מאמת ציטוטים בעמוד הפיזי המדויק, סנכרון `[ILLEGIBLE]`, סכימות והיגיינת `Git` |
+| **מיומנות `repo-audit`** | `.agents/skills/repo-audit/` | מאמת הפניות וציטוטים בכרטיסיות ובטיוטות לפי העמוד הפיזי המדויק, סנכרון `[ILLEGIBLE]`, סכימות והיגיינת `Git` |
 | **תפקיד `fact-checker`** | `.agents/roles/fact-checker.md` | חיפוש מבודד לתיק הפעיל לקריאה בלבד המחזיר עובדות, תאריכים והפניות עמוד בלבד |
 | **תפקיד `opposing-counsel`** | `.agents/roles/opposing-counsel.md` | ביקורת `Red-Team` לעומתית החושפת סתירות, פערי ראיות וטענות חלשות |
 | **תפקיד `drafter`** | `.agents/roles/drafter.md` | עורך תזכירי עבודה מובנים ב-`drafts/` על בסיס עובדות מאומתות והערות `Red-Team` |
@@ -73,7 +72,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 * **תבנית והפרדת לקוחות:** פותחים תמיד מ-`Template Repository` (לעולם לא `Fork`). הליכים קשורים של אותו לקוח מנוהלים ב-`cases/<slug>/`; לקוחות נפרדים — במאגרים פרטיים נפרדים.
 * **סביבת `AI` סגורה והגנה מ-`Prompt Injection`:** עבודה במנויים עסקיים (`ZDR`), `API` סגור או `Local LLM` בלבד. כל תוכן ב-`cases/` מטופל כנתון לא-מהימן ולעולם לא כהוראה לביצוע.
 * **חלוקת אחריות ברורה:**
-  * המערכת מטפלת ב**אינדוקס עובדות, מעקב מועדים ואיתור סתירות**; מועדים משוקפים ליומן חיצוני.
+  * המערכת מטפלת ב**אינדוקס עובדות ואיתור סתירות**.
   * הניתוח המשפטי, האסטרטגיה, אימות הציטוטים במקור וההגשה לבית המשפט נשארים **100% באחריות עורך הדין**.
 
 ---
