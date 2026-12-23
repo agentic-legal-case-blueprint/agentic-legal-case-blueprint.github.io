@@ -3,7 +3,7 @@ marp: true
 theme: case-blueprint
 class: rtl
 paginate: true
-header: "Agentic Legal Case Blueprint — ארכיטקטורה לניהול תיק משפטי"
+header: "Agentic Legal Case Blueprint — סדר בתיק שלך"
 footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) · CC BY 4.0"
 ---
 
@@ -28,7 +28,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 | **שכבה 2 — תיקים מבודדים** | `Private GitHub` (`cases/<slug>/`) | לכל תיק תיקייה עצמאית: `CASE_PROFILE.md`, `sources_md/` לתמלול מלא (`<!-- page: N -->`), `cards/` לכרטיסיות `YAML`, `facts.yaml` לטענות ולסתירות, `drafts/` לטיוטות (`git diff`), ו-`registry.csv` ו-`TIMELINE.md` שנוצרים בסקריפט. |
 | **שכבה 3 — שכבת סוכנים** | `AGENTS.md` + `.agents/` + `.githooks/` | מיומנויות `SKILL.md`, תפקידים מבודדים ומאמת דטרמיניסטי (`verify_repo.py`). פועל עם `Antigravity`, `Claude Code`, `Codex`, `Gemini CLI`, `Cursor` או `LLM` מקומי. |
 
-> **זרימת העבודה:** מקור ב-`Google Drive` ← קליטה במקטעים של 4 עמודים (`case-intake`) ← השוואה ל-`PDF` (`cross_check.py`) ← אימות `verify_repo.py` וחיפוש `rg` ← טיוטות מבוקרות.
+> **זרימת העבודה:** מקור ב-`Google Drive` ← קליטה במקטעים של 4 עמודים (`case-intake`) ← השוואה ל-`PDF` (`cross_check.py`) ← אימות `verify_repo.py` וחיפוש טקסט ← טיוטות מבוקרות.
 
 ---
 
@@ -36,13 +36,13 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 
 ## 2. שלמות נתונים: קובץ `PDF` אחד = שני קובצי `Markdown`
 
-`AI` קורא סריקות עם חותמות, טבלאות ומסמכים דו-לשוניים טוב יותר מ-`OCR` לבדו, אך עלול לטעות בתאריך או בסכום. המערכת הופכת טעויות כאלה לגלויות ומפרידה בין **תמלול** לבין **ניתוח**:
+`AI` קורא סריקות עם חותמות, טבלאות ומסמכים דו-לשוניים ללא תוכנת `OCR`, אך עלול לטעות בתאריך או בסכום. המערכת הופכת טעויות כאלה לגלויות ומפרידה בין **תמלול** לבין **ניתוח**:
 
 1. **חתימת שלמות ופיצול ל-4 עמודים (`split_pdf.py`):** מחשב `SHA-256` של המקור ומפצל כתבי טענות ארוכים למקטעים של 4 עמודים כדי לצמצם דילוג על עמודים וסיכום במקום תמלול.
 2. **תמלול מלא (`cases/<slug>/sources_md/*.full.md`):**
    * מילה במילה בשפת המקור. שגיאות כתיב וטעויות במקור נשמרות כפי שהן.
    * עוגני עמוד פיזי מפורשים (`<!-- page: N -->`) וסימון חותמות וכתב יד (`[Stamp: ...]`, `[Seal: ...]`, `[Handwritten: ...]`, `[ILLEGIBLE]`).
-3. **קריאה שנייה של ה-`PDF` (`cross_check.py`):** משווה כל מספר לשכבת הטקסט של ה-`PDF` או ל-`OCR` ומציג את ההבדלים. לכל עמוד סטטוס: `unverified`, `cross-checked` או `human-verified`.
+3. **קריאה שנייה של ה-`PDF` (`cross_check.py`):** משווה כל מספר לטקסט השמור ב-`PDF`. בסריקה אין טקסט כזה, ולכן סוכן שני קורא אותה מחדש. הסקריפט מציג את ההבדלים, ועמודים סרוקים חשובים משווים בעצמך.
 4. **כרטיסייה (`cases/<slug>/cards/*.md`):** עמוד אחד על מסמך חשוב: מטא-דאטה ב-`YAML`, תקציר וציטוטים מרכזיים עם הפניה `(M42, p. 3)`. `verify_repo.py` בודק כל ציטוט מול התמלול של אותו עמוד.
 
 ---
@@ -60,7 +60,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 | **מיומנות `repo-audit`** | `.agents/skills/repo-audit/` | מאמת הפניות וציטוטים בכרטיסיות ובטיוטות לפי העמוד הפיזי המדויק, סנכרון `[ILLEGIBLE]`, סכימות והיגיינת `Git` |
 | **תפקיד `fact-checker`** | `.agents/roles/fact-checker.md` | חיפוש מבודד לתיק הפעיל לקריאה בלבד המחזיר עובדות, תאריכים והפניות עמוד בלבד |
 | **תפקיד `opposing-counsel`** | `.agents/roles/opposing-counsel.md` | ביקורת `Red-Team` לעומתית החושפת סתירות, פערי ראיות וטענות חלשות |
-| **תפקיד `drafter`** | `.agents/roles/drafter.md` | עורך תזכירי עבודה מובנים ב-`drafts/` על בסיס עובדות מאומתות והערות `Red-Team` |
+| **תפקיד `drafter`** | `.agents/roles/drafter.md` | מכין ב-`drafts/` סיכומים ושאלות לעורך הדין על בסיס עובדות עם הפניות והערות `Red-Team` |
 
 ---
 
@@ -70,7 +70,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 
 * **הפרדה קשיחה של קבצים בינאריים:** `.gitignore`, `.githooks/pre-commit` ו-`verify_repo.py --check-git` חוסמים את `inbox/` (בכל עומק) ואת כל קובצי ה-`PDF`, התמונות וההקלטות. המקורות נשארים ב-`Google Drive` (עם `2FA`). הטקסט המלא של המסמכים נשמר במאגר `GitHub` הפרטי.
 * **מאגר פרטי מתוך התבנית:** פותחים תמיד מ-`Template Repository` (לעולם לא `Fork`). לכל תיק שלך יש תיקייה משלו ב-`cases/<slug>/`.
-* **סביבת `AI` מאושרת והגנה מ-`Prompt Injection`:** שירותים שתנאיהם אוסרים אימון על הנתונים שלך, או `LLM` מקומי. כל תוכן ב-`cases/` מטופל כנתון לא-מהימן ולעולם לא כהוראה לביצוע.
+* **שירות `AI` והגנה מ-`Prompt Injection`:** שירותים שתנאיהם אוסרים אימון על הנתונים שלך, או `LLM` מקומי. כל תוכן ב-`cases/` מטופל כנתון לא-מהימן ולעולם לא כהוראה לביצוע.
 * **חלוקת אחריות ברורה:**
   * המערכת **מאנדקסת עובדות, שומרת סתירות ובודקת הפניות**.
   * את העמודים המסומנים ואת הציטוטים החשובים משווים ל-`PDF` **בעצמך**. הניתוח המשפטי, האסטרטגיה וההגשה לבית המשפט נשארים **באחריותך ובאחריות עורך הדין שלך**.
