@@ -2,290 +2,324 @@
 @import 'default';
 @import 'case-tokens';
 
-/*
- * STRUCTURAL SLIDE LAYOUT + RTL/BiDi ENGINE
- * -----------------------------------------
- * Consumes CSS custom properties from `presentations/tokens.css`.
- * You rarely need to edit this file when restyling in Lovable.
- */
-
 section {
   width: 1280px;
   height: 720px;
-  padding: var(--slide-pad-y) var(--slide-pad-x) 52px var(--slide-pad-x);
-  background-color: var(--color-bg);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: var(--slide-pad-y) var(--slide-pad-x);
+  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--size-base);
   line-height: var(--line-height-body);
-  justify-content: flex-start;
+  text-align: start;
 }
+section > * { flex-shrink: 0; box-sizing: border-box; }
 
-section::after {
-  font-size: var(--size-meta);
-  color: var(--color-muted);
-  bottom: 20px;
-  right: 36px;
-}
-
-header {
-  font-size: var(--size-meta);
-  color: var(--color-muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  top: 18px;
-  left: var(--slide-pad-x);
-  right: var(--slide-pad-x);
-}
-
-footer {
-  font-size: var(--size-meta);
-  color: var(--color-muted);
-  bottom: 20px;
-  left: var(--slide-pad-x);
-  right: 90px;
-}
-
-footer a {
-  color: inherit;
-  text-decoration: underline;
-}
-
-h1 {
+/* Headings */
+section h1, section h2, section h3 {
   font-family: var(--font-heading);
   color: var(--color-primary);
-  font-size: var(--size-h1);
-  line-height: 1.18;
-  margin-bottom: 18px;
   font-weight: 700;
+  margin: 0;
 }
-
-h2 {
-  font-family: var(--font-heading);
-  color: var(--color-primary);
-  font-size: var(--size-h2);
-  line-height: 1.22;
-  margin-top: 4px;
-  margin-bottom: 16px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--color-border);
-  font-weight: 700;
+section h1 { font-size: var(--size-h1); line-height: 1.1; letter-spacing: -0.02em; }
+section h2 { font-size: var(--size-h2); line-height: 1.18; letter-spacing: -0.012em; margin-bottom: 0.72em; }
+section h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 0.38em;
+  background: var(--color-accent);
 }
+section h3 { font-size: var(--size-h3); line-height: 1.25; color: var(--color-secondary); font-weight: 600; margin-bottom: 0.5em; }
 
-h3 {
-  font-family: var(--font-heading);
-  color: var(--color-accent);
-  font-size: var(--size-h3);
-  margin-top: 14px;
-  margin-bottom: 6px;
-  font-weight: 600;
-}
+/* Text and lists */
+section p { margin: 0 0 0.7em; }
+section strong { font-weight: 600; color: var(--color-primary); }
+section a { color: var(--color-primary); text-decoration-color: var(--color-accent); }
+section ul, section ol { margin: 0 0 0.7em; padding-inline-start: 1.25em; }
+section ul { list-style: disc; }
+section ol { list-style: decimal; }
+section li { margin: 0 0 0.42em; padding-inline-start: 0.2em; }
+section li::marker { color: var(--color-accent); font-weight: 700; }
+section li > ul, section li > ol { margin: 0.34em 0 0; font-size: 0.94em; color: var(--color-secondary); }
+section li > ul > li, section li > ol > li { margin-bottom: 0.24em; }
 
-p {
-  margin-top: 0;
-  margin-bottom: 12px;
-}
-
-ul, ol {
-  margin-top: 6px;
-  margin-bottom: 12px;
-  padding-left: 1.25em;
-}
-
-li {
-  margin-bottom: 8px;
-}
-
-strong {
-  color: var(--color-primary);
-}
-
-a {
-  color: var(--color-accent);
-  text-decoration: underline;
-}
-
-code {
+/* Code: always left-to-right, also inside right-to-left slides */
+section code {
   font-family: var(--font-mono);
-  font-size: 0.85em;
-  background-color: var(--color-surface);
+  font-size: 0.84em;
+  padding: 0.08em 0.36em;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  padding: 1px 6px;
   color: var(--color-primary);
   direction: ltr;
   unicode-bidi: isolate;
 }
+section pre {
+  margin: 0 0 0.7em;
+  padding: 20px 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--size-code);
+  line-height: 1.52;
+  color: var(--color-text);
+  white-space: pre;
+  text-align: left;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+section pre code { font-size: inherit; padding: 0; background: none; border: 0; color: inherit; }
 
-pre {
-  background-color: var(--color-surface);
+/* Tables */
+section table {
+  display: table;
+  width: 100%;
+  margin: 0 0 0.7em;
+  border-collapse: separate;
+  border-spacing: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 14px 18px;
-  font-size: var(--size-code);
-  line-height: 1.38;
-  direction: ltr;
-  text-align: left;
-  unicode-bidi: isolate;
-}
-
-pre code {
-  border: none;
-  padding: 0;
-  background: transparent;
-  font-size: inherit;
-}
-
-blockquote {
-  border-left: 4px solid var(--color-accent);
-  background-color: var(--color-surface);
-  padding: 12px 18px;
-  margin: 14px 0;
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  color: var(--color-secondary);
-  font-size: var(--size-quote);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
+  overflow: hidden;
   font-size: var(--size-table);
-  margin-top: 10px;
+  line-height: 1.4;
 }
-
-th {
-  background-color: var(--color-primary);
-  color: #FFFFFF;
+section th {
+  padding: 0.6em 0.9em;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-family: var(--font-heading);
   font-weight: 600;
-  padding: 9px 12px;
-  text-align: left;
-  border: 1px solid var(--color-primary);
+  text-align: start;
 }
-
-td {
-  padding: 9px 12px;
-  border: 1px solid var(--color-border);
+section td {
+  padding: 0.58em 0.9em;
+  border-top: 1px solid var(--color-border);
   vertical-align: top;
+  text-align: start;
+}
+section td:first-child code { white-space: nowrap; }
+section tbody tr:first-child td { border-top: 0; }
+section tbody tr:nth-child(even) td { background: var(--color-surface); }
+section tbody tr:nth-child(even) code { background: var(--color-bg); }
+
+/* Callout quote */
+section blockquote {
+  margin: 0.5em 0 0;
+  padding: 0.75em 1.1em;
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg));
+  border-inline-start: 4px solid var(--color-accent);
+  border-start-end-radius: var(--radius-md);
+  border-end-end-radius: var(--radius-md);
+  font-size: var(--size-quote);
+  color: var(--color-secondary);
+}
+section blockquote p { margin: 0; }
+
+/* Header, footer, page number */
+section header, section footer {
+  position: absolute;
+  inset-inline: var(--slide-pad-x);
+  font-size: var(--size-meta);
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+section header { top: 28px; letter-spacing: 0.09em; text-transform: uppercase; }
+section footer { bottom: 26px; padding-inline-end: 56px; }
+section footer a { color: inherit; text-decoration: underline; }
+section::after {
+  content: attr(data-marpit-pagination);
+  position: absolute;
+  bottom: 26px;
+  inset-inline-end: var(--slide-pad-x);
+  font-size: var(--size-meta);
+  line-height: 1.3;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
 }
 
-tr:nth-child(even) td {
-  background-color: var(--color-surface);
-}
-
-/* --- Lead / Title Slide --- */
+/* Lead slide */
 section.lead {
-  background: var(--lead-bg);
-  color: var(--lead-text);
   justify-content: center;
-  padding: 64px 72px;
+  padding-inline: calc(var(--slide-pad-x) + 16px);
+  background:
+    radial-gradient(110% 130% at 100% 0%, color-mix(in srgb, var(--lead-accent) 15%, var(--lead-bg)) 0%, var(--lead-bg) 58%);
+  border-inline-start: 10px solid var(--lead-accent);
+  color: var(--lead-text);
 }
-
-section.lead h1 {
-  color: var(--lead-title);
-  font-size: 48px;
-  border: none;
-  margin-bottom: 16px;
-}
-
+section.lead::after { display: none; }
+section.lead h1 { color: var(--lead-title); margin-bottom: 0.3em; }
 section.lead h2 {
   color: var(--lead-subtitle);
-  font-size: 25px;
   font-weight: 400;
-  border: none;
-  padding-bottom: 0;
-  margin-bottom: 24px;
+  font-size: calc(var(--size-h2) * 0.86);
+  letter-spacing: 0;
+  margin-bottom: 1.15em;
 }
-
-section.lead p,
-section.lead li {
-  color: var(--lead-text);
-  font-size: 21px;
-}
-
-section.lead strong {
-  color: var(--lead-title);
-}
-
-section.lead code {
-  background-color: var(--lead-surface);
-  border-color: var(--lead-border);
-  color: var(--lead-title);
-}
-
+section.lead h2::after { display: none; }
+section.lead strong { color: var(--lead-title); }
+section.lead code { background: var(--lead-surface); border-color: var(--lead-border); color: var(--lead-title); }
 section.lead blockquote {
-  background-color: var(--lead-surface);
-  border-left-color: var(--lead-accent);
+  margin-top: 0.7em;
+  background: var(--lead-surface);
+  border: 1px solid var(--lead-border);
+  border-inline-start: 4px solid var(--lead-accent);
   color: var(--lead-text);
 }
+section.lead header, section.lead footer { color: var(--lead-subtitle); opacity: 0.75; }
 
-section.lead::after {
-  display: none;
+/* Compact slide: for dense tables and long lists */
+section.compact { font-size: calc(var(--size-base) * 0.88); line-height: calc(var(--line-height-body) * 0.95); }
+section.compact h2 { font-size: calc(var(--size-h2) * 0.88); margin-bottom: 0.55em; }
+section.compact p, section.compact ul, section.compact ol { margin-bottom: 0.5em; }
+section.compact li { margin-bottom: 0.26em; }
+section.compact table { font-size: calc(var(--size-table) * 0.9); }
+section.compact th, section.compact td { padding: 0.42em 0.8em; }
+section.compact pre { font-size: calc(var(--size-code) * 0.9); padding: 14px 20px; }
+section.compact blockquote { font-size: calc(var(--size-quote) * 0.9); padding: 0.55em 1em; }
+
+/* Right-to-left slide (Hebrew) */
+section.rtl { direction: rtl; font-family: var(--font-hebrew); }
+section.rtl h1, section.rtl h2, section.rtl h3, section.rtl th { font-family: var(--font-heading), var(--font-hebrew); letter-spacing: 0; }
+section.rtl header { letter-spacing: 0; }
+section.rtl footer { direction: ltr; text-align: right; padding-inline-start: 56px; padding-inline-end: 0; }
+section.rtl::after { right: auto; left: var(--slide-pad-x); }
+section.rtl th, section.rtl td { text-align: right !important; }
+
+/* ---- Ornaments ---- */
+section { isolation: isolate; }
+
+/* Letterhead band along the top edge */
+section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 6px;
+  background: linear-gradient(to right, var(--color-accent) 0 136px, var(--color-primary) 136px);
+}
+section.rtl::before { background: linear-gradient(to left, var(--color-accent) 0 136px, var(--color-primary) 136px); }
+
+/* Heading rule: full-width hairline with an accent start */
+section h2::after {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, var(--color-accent) 0 56px, var(--color-border) 56px);
+}
+section.rtl h2::after { background: linear-gradient(to left, var(--color-accent) 0 56px, var(--color-border) 56px); }
+
+/* Numbered steps as clause badges */
+section ol { list-style: none; counter-reset: clause; padding-inline-start: 2.2em; }
+section ol > li { counter-increment: clause; position: relative; padding-inline-start: 0; }
+section ol > li::before {
+  content: counter(clause);
+  position: absolute;
+  inset-inline-start: -2.8em;
+  top: 0.22em;
+  width: 1.75em;
+  height: 1.75em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 0.78em;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--color-bg);
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 0 var(--color-accent);
 }
 
-/* --- Compact Modifier (dense tables or longer RU translations) --- */
-section.compact {
-  font-size: 19px;
-  line-height: 1.35;
+/* Bullets: accent squares, dashes one level down */
+section ul { list-style: square; }
+section li > ul { list-style: "–  "; }
+
+/* Diagram blocks sit on ruled drafting paper */
+section pre {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-border) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--color-border) 45%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
 }
 
-section.compact table {
-  font-size: 15.5px;
+/* Tables: register-style header and a marked first column */
+section th { font-size: 0.86em; letter-spacing: 0.07em; text-transform: uppercase; border-bottom: 3px solid var(--color-accent); }
+section.rtl th { letter-spacing: 0; }
+section td:first-child { border-inline-start: 3px solid var(--color-accent); }
+
+/* Callout: section sign as a seal */
+section blockquote, section.compact blockquote { position: relative; padding-inline-start: 3.3em; }
+section blockquote::before {
+  content: "§";
+  position: absolute;
+  inset-inline-start: 0.85em;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.7em;
+  height: 1.7em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+  border-radius: 50%;
 }
 
-/* --- Full RTL + BiDi Isolation for Hebrew Decks --- */
-section.rtl {
-  direction: rtl;
-  text-align: right;
-  font-family: var(--font-hebrew);
+/* Page number as a folio tab */
+section::after {
+  bottom: 20px;
+  padding: 3px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
 }
 
-section.rtl h1,
-section.rtl h2,
-section.rtl h3 {
-  font-family: var(--font-hebrew);
+/* Lead: ruled paper, watermark section sign, double rule above the title */
+section.lead {
+  background:
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--lead-border) 30%, transparent) 0 1px, transparent 1px 40px),
+    radial-gradient(110% 130% at 100% 0%, color-mix(in srgb, var(--lead-accent) 15%, var(--lead-bg)) 0%, var(--lead-bg) 58%);
 }
-
-section.rtl ul,
-section.rtl ol {
-  padding-left: 0;
-  padding-right: 1.25em;
+section.lead::before {
+  content: "§";
+  top: 50%;
+  inset-inline-start: auto;
+  inset-inline-end: 48px;
+  height: auto;
+  transform: translateY(-50%);
+  z-index: -1;
+  background: none;
+  font-family: var(--font-heading);
+  font-size: 560px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--lead-accent);
+  opacity: 0.1;
 }
-
-section.rtl blockquote {
-  border-left: none;
-  border-right: 4px solid var(--color-accent);
-  border-radius: var(--radius-md) 0 0 var(--radius-md);
+section.lead h1::before {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 5px;
+  margin-bottom: 0.55em;
+  border-top: 3px solid var(--lead-accent);
+  border-bottom: 1px solid var(--lead-accent);
 }
-
-section.lead.rtl blockquote {
-  border-right-color: var(--lead-accent);
-}
-
-section.rtl th,
-section.rtl td {
-  text-align: right;
-}
-
-section.rtl code,
-section.rtl .ltr {
-  direction: ltr;
-  unicode-bidi: isolate;
-}
-
-section.rtl pre {
-  direction: ltr;
-  text-align: left;
-  unicode-bidi: isolate;
-}
-
-section.rtl::after {
-  right: auto;
-  left: 36px;
-}
-
-section.rtl footer {
-  left: 90px;
-  right: var(--slide-pad-x);
-  direction: ltr;
-  text-align: right;
-}
+section.lead blockquote::before { color: var(--lead-accent); border-color: var(--lead-accent); }
