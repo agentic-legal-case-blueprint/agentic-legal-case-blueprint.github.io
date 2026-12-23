@@ -41,13 +41,13 @@ export function renderPage(content: SiteContent): string {
             <div class="mt-0.5 text-xs text-muted">${escapeHtml(deck.subtitle)}</div>
           </td>
           <td class="py-4 px-3 align-top whitespace-nowrap">
-            <a class="font-mono text-xs text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(deck.files.en)}">EN PDF</a>
+            <a class="font-mono text-xs text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(deck.files.en)}" target="_blank" rel="noopener noreferrer">EN PDF</a>
           </td>
           <td class="py-4 px-3 align-top whitespace-nowrap">
-            <a class="font-mono text-xs text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(deck.files.ru)}">RU PDF</a>
+            <a class="font-mono text-xs text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(deck.files.ru)}" target="_blank" rel="noopener noreferrer">RU PDF</a>
           </td>
           <td class="py-4 pl-3 align-top whitespace-nowrap">
-            <a class="font-mono text-xs text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(deck.files.he)}">HE PDF (RTL)</a>
+            <a class="font-mono text-xs text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(deck.files.he)}" target="_blank" rel="noopener noreferrer">HE PDF (RTL)</a>
           </td>
         </tr>`,
     )
@@ -85,15 +85,15 @@ export function renderPage(content: SiteContent): string {
   <div class="min-h-screen bg-white text-ink">
     <header class="border-b border-line">
       <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-        <a href="${escapeHtml(content.siteUrl)}" class="font-mono text-xs font-semibold tracking-tight text-primary">
-          agentic-legal-case-blueprint
+        <a href="/" class="text-sm font-semibold tracking-tight text-primary">
+          ${escapeHtml(content.title)}
         </a>
         <nav aria-label="Primary" class="flex items-center gap-5 text-xs font-medium text-secondary">
           <a href="#architecture" class="hover:text-primary">Architecture</a>
           <a href="#presentations" class="hover:text-primary">Presentations</a>
           <a href="#guardrails" class="hover:text-primary">Guardrails</a>
           <a href="#quick-start" class="hover:text-primary">Quick Start</a>
-          <a href="${escapeHtml(content.templateRepoUrl)}" class="font-mono text-accent hover:text-primary">GitHub</a>
+          <a href="${escapeHtml(content.templateRepoUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-accent hover:text-primary">GitHub</a>
         </nav>
       </div>
     </header>
@@ -116,12 +116,16 @@ export function renderPage(content: SiteContent): string {
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="${escapeHtml(content.templateGenerateUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
             class="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-white transition hover:bg-secondary"
           >
             Use This Template (Private)
           </a>
           <a
             href="${escapeHtml(content.templateRepoUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
             class="inline-flex items-center rounded-md border border-line bg-white px-5 py-2.5 text-sm font-medium text-primary transition hover:bg-surface"
           >
             View Template Repository
@@ -165,6 +169,8 @@ export function renderPage(content: SiteContent): string {
           </div>
           <a
             href="${escapeHtml(content.docsRepoUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
             class="font-mono text-xs text-accent underline underline-offset-4 hover:text-primary"
           >
             Marp sources &amp; tokens ↗
@@ -224,8 +230,8 @@ export function renderPage(content: SiteContent): string {
       <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs text-muted">
         <p>© ${content.year} ${escapeHtml(content.author)} · Code: MIT · Presentations: CC BY 4.0</p>
         <div class="flex items-center gap-4 font-mono">
-          <a href="${escapeHtml(content.templateRepoUrl)}" class="hover:text-primary">Template Repo</a>
-          <a href="${escapeHtml(content.docsRepoUrl)}" class="hover:text-primary">Docs &amp; Decks Repo</a>
+          <a href="${escapeHtml(content.templateRepoUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Template Repo</a>
+          <a href="${escapeHtml(content.docsRepoUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Docs &amp; Decks Repo</a>
         </div>
       </div>
     </footer>

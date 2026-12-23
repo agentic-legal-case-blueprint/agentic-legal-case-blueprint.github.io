@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agentic-legal-case-blueprint.github.io/sitemap.xml

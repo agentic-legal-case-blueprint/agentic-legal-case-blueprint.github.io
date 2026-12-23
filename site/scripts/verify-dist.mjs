@@ -10,6 +10,20 @@ const indexPath = path.join(distDir, 'index.html');
 assert.ok(fs.existsSync(indexPath), `Missing built HTML: ${indexPath}`);
 assert.ok(fs.existsSync(path.join(distDir, 'og-image.png')), 'Missing dist/og-image.png');
 assert.ok(fs.existsSync(path.join(distDir, 'favicon.svg')), 'Missing dist/favicon.svg');
+assert.ok(fs.existsSync(path.join(distDir, 'robots.txt')), 'Missing dist/robots.txt');
+assert.ok(fs.existsSync(path.join(distDir, 'sitemap.xml')), 'Missing dist/sitemap.xml');
+
+const robots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf-8');
+assert.ok(
+  robots.includes('Sitemap: https://agentic-legal-case-blueprint.github.io/sitemap.xml'),
+  'robots.txt missing sitemap URL',
+);
+
+const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf-8');
+assert.ok(
+  sitemap.includes('<loc>https://agentic-legal-case-blueprint.github.io/</loc>'),
+  'sitemap.xml missing root URL',
+);
 
 const html = fs.readFileSync(indexPath, 'utf-8');
 
@@ -47,10 +61,36 @@ for (const pdf of expectedPdfs) {
   );
 }
 
+// Allow only static JSON-LD metadata scripts; forbid any executable runtime scripts.
+const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+assert.ok(scriptTags.length === 1, `Expected exactly 1 JSON-LD script block, found ${scriptTags.length}`);
 assert.ok(
-  !/<script\b/i.test(html),
-  'Static build should emit zero runtime <script> tags',
+  /type="application\/ld\+json"/i.test(scriptTags[0][1]),
+  'Static build must contain zero executable <script> tags (only application/ld+json)',
 );
+const parsedJsonLd = JSON.parse(scriptTags[0][2]);
+assert.equal(parsedJsonLd['@context'], 'https://schema.org', 'Invalid JSON-LD @context');
+
+// Enforce target="_blank" rel="noopener noreferrer" on all external links, never on internal links.
+const anchorTags = [...html.matchAll(/<a\b[^>]*>/gi)].map((m) => m[0]);
+let externalCount = 0;
+let internalCount = 0;
+for (const tag of anchorTags) {
+  const href = tag.match(/href="([^"]+)"/i)?.[1] ?? '';
+  if (/^https?:\/\//i.test(href)) {
+    externalCount += 1;
+    assert.ok(tag.includes('target="_blank"'), `External link missing target="_blank": ${href}`);
+    assert.ok(
+      tag.includes('rel="noopener noreferrer"'),
+      `External link missing rel="noopener noreferrer": ${href}`,
+    );
+  } else {
+    internalCount += 1;
+    assert.ok(!tag.includes('target="_blank"'), `Internal link must not open in new tab: ${href}`);
+  }
+}
+assert.ok(externalCount >= 12, `Expected >= 12 external links, found ${externalCount}`);
+assert.ok(internalCount >= 6, `Expected >= 6 internal links, found ${internalCount}`);
 
 const cssAssets = fs.existsSync(path.join(distDir, 'assets'))
   ? fs.readdirSync(path.join(distDir, 'assets')).filter((f) => f.endsWith('.css'))
@@ -58,5 +98,5 @@ const cssAssets = fs.existsSync(path.join(distDir, 'assets'))
 assert.ok(cssAssets.length >= 1, 'Expected compiled Tailwind CSS asset in dist/assets/');
 
 console.log(
-  `[verify-dist] PASS: index.html (${html.length} bytes), ${cssAssets.length} CSS bundle(s), 6 PDF links, OG tags, 0 runtime <script> tags.`,
+  `[verify-dist] PASS: index.html (${html.length} bytes), ${cssAssets.length} CSS bundle(s), 6 PDF links, OG + SEO (robots/sitemap/JSON-LD), ${externalCount} external (_blank) & ${internalCount} internal links, 0 executable scripts.`,
 );
