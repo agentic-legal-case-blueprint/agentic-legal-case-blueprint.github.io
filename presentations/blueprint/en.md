@@ -21,7 +21,8 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
 
 ```text
 [Layer 1: Google Drive — Original Documents]
-  • Original stamped PDFs, scans, photos, audio (any file names, one folder per case)
+  • You save a new PDF to `inbox/` under any name; the agent names it and adds it here
+  • Original stamped PDFs, scans, photos, audio, one folder per case
   • Mobile access & easy sharing with your lawyer
           │
           ▼  (Skill `case-intake`: 4-page PDF batches + AI transcription + cross-check with the PDF)
