@@ -41,7 +41,7 @@ footer: "© 2026 Leonid Klimanovsky · הצעת תכנון, לא אינטגרצ�
 | **`MCP` של עודכנית** (`ai.od.co.il/mcp`, גרסה 2.2) | מאפשר ל-`AI` לקרוא תיקים, משימות ויומן, וגם **להוסיף, לעדכן ולמחוק רשומות ולשלוח `SMS`**. הפעולות נרשמות בלוג | **הגדרות מידור אינן נאכפות** בחיבור. קיים מצב קריאה בלבד |
 | **`Nevo MCP`** (`stream.nevo.co.il/mcp/nevo`) | מחקר משפטי בעברית רגילה, עם קישורים למקור בנבו | פיילוט חינמי למנויים. מועד הסיום והמחיר לא פורסמו. מתועד עבור `Claude` בלבד |
 
-מקורות: [שאלות ותשובות של עודכנית](https://www.od.co.il/mcp-faq/) · [סרטון חיבור עודכנית](https://www.youtube.com/watch?v=y06eQUpCRSA) · [סקירת המחבר של נבו](https://ai4law.co.il/nevo-claude-connector-pilot/)
+מקורות: [הורדת נתונים מנט המשפט](https://kb.od.co.il/Article-2111) · [תמלילי מכונה](https://jokopost.com/law/58704/) · [עודכנית 2.2](https://kb.od.co.il/Article-5430) · [שאלות ותשובות של עודכנית](https://www.od.co.il/mcp-faq/) · [סרטון חיבור עודכנית](https://www.youtube.com/watch?v=y06eQUpCRSA) · [סקירת המחבר של נבו](https://ai4law.co.il/nevo-claude-connector-pilot/)
 
 ---
 
@@ -56,6 +56,8 @@ footer: "© 2026 Leonid Klimanovsky · הצעת תכנון, לא אינטגרצ�
 | **הפניות שגויות או מומצאות** | עורך דין פותח בנבו כל פסק דין לפני שהוא משתמש בו |
 | **שאלת המחקר חושפת את התיק** | לשאול את נבו על הסוגיה המשפטית, בלי שמות ובלי פרטים מזהים |
 
+מקורות: [שאלות ותשובות של עודכנית](https://www.od.co.il/mcp-faq/) · [`ZDR` ב-`Anthropic`](https://code.claude.com/docs/en/zero-data-retention) · [`ChatGPT Business`](https://help.openai.com/en/articles/8792828)
+
 ---
 
 ## 4. אתיקה: גילוי דעת את/60/24 (עודכן 18.09.2026)
@@ -68,13 +70,13 @@ footer: "© 2026 Leonid Klimanovsky · הצעת תכנון, לא אינטגרצ�
 4. **ה-`AI` אינו מחליף עורך דין.** סוכן אינו רשאי לקבל החלטות מהותיות, לייעץ ללקוחות או להגיש מסמכים ללא אישור עורך דין.
 5. **המשרד צריך נהלים משלו:** כלים מאושרים, הדרכת עובדים, בדיקת ספקים ובקרת גישה.
 
-> תקציר בלבד, לא ייעוץ משפטי או אתי. יש לקרוא את [גילוי הדעת עצמו](https://israelbar.cld.bz/ai-based-tools-for-lawyers-opinion-60-24) לפני שמסתמכים עליו. דיני הפרטיות חלים בנפרד.
+> תקציר בלבד, לא ייעוץ משפטי או אתי. יש לקרוא את [גילוי הדעת עצמו](https://israelbar.cld.bz/ai-based-tools-for-lawyers-opinion-60-24) לפני שמסתמכים עליו. דיני הפרטיות חלים בנפרד. סקירות: [`Pearl Cohen`](https://www.pearlcohen.com/israel-bar-association-issues-an-expanded-ethics-opinion-on-lawyers-use-of-ai/), [`ai4law`](https://ai4law.co.il/israel-bar-ai-ethics-opinion-60-24-update/), [`LALUM`](https://lalumapp.com/ethics/).
 
 ---
 
 ## 5. מערך כלים אחד, הטמעה בשלבים
 
-**הכלים:** עודכנית במצב קריאה בלבד + נבו + `Claude Team`. הבחירה הראשונה היא `Claude`, כי המחבר של נבו מתועד רק עבורו. ב-`Claude Team` נדרשים לפחות שני משתמשים; עורך דין עצמאי יכול לבחור ב-`ChatGPT Business` ולחפש בנבו ידנית.
+**הכלים:** עודכנית במצב קריאה בלבד + נבו + `Claude Team`. הבחירה הראשונה היא `Claude`, כי המחבר של נבו מתועד רק עבורו. ב-`Claude Team` נדרשים [לפחות שני משתמשים](https://support.claude.com/en/articles/9266767); עורך דין עצמאי יכול לבחור ב-`ChatGPT Business` ([ממשתמש אחד](https://help.openai.com/en/articles/8792828)) ולחפש בנבו ידנית.
 
 1. **נהלים.** אילו כלים מותרים, איזה מידע אסור, מי אחראי ומתי מעדכנים את הלקוח.
 2. **ספקים.** בדיקת חוזים, שמירה, מחיקה, אימון על נתונים והגדרות החשבון.

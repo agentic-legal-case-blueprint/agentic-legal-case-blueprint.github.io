@@ -175,15 +175,57 @@ export const SITE_CONTENT: SiteContent = {
     'The later sections of the opinion, which were read only in summaries',
   ],
   sources: [
-    { label: 'Odcanit MCP FAQ', url: 'https://www.od.co.il/mcp-faq/' },
-    { label: 'Odcanit setup video', url: 'https://www.youtube.com/watch?v=y06eQUpCRSA' },
+    {
+      label: 'Odcanit: downloads from Net HaMishpat',
+      url: 'https://kb.od.co.il/Article-2111',
+    },
+    {
+      label: 'Odcanit: what is new in version 2.2',
+      url: 'https://kb.od.co.il/Article-5430',
+    },
+    {
+      label: 'Odcanit MCP FAQ',
+      url: 'https://www.od.co.il/mcp-faq/',
+    },
+    {
+      label: 'Odcanit setup video',
+      url: 'https://www.youtube.com/watch?v=y06eQUpCRSA',
+    },
+    {
+      label: 'Machine transcripts of hearings',
+      url: 'https://jokopost.com/law/58704/',
+    },
     {
       label: 'Nevo connector review',
       url: 'https://ai4law.co.il/nevo-claude-connector-pilot/',
     },
     {
-      label: 'Opinion AT/60/24',
+      label: 'Claude Team seats',
+      url: 'https://support.claude.com/en/articles/9266767',
+    },
+    {
+      label: 'Zero data retention at Anthropic',
+      url: 'https://code.claude.com/docs/en/zero-data-retention',
+    },
+    {
+      label: 'ChatGPT Business',
+      url: 'https://help.openai.com/en/articles/8792828',
+    },
+    {
+      label: 'Opinion AT/60/24, Sections 1–37',
       url: 'https://israelbar.cld.bz/ai-based-tools-for-lawyers-opinion-60-24',
+    },
+    {
+      label: 'Opinion overview: Pearl Cohen (English)',
+      url: 'https://www.pearlcohen.com/israel-bar-association-issues-an-expanded-ethics-opinion-on-lawyers-use-of-ai/',
+    },
+    {
+      label: 'Opinion overview: ai4law (Hebrew)',
+      url: 'https://ai4law.co.il/israel-bar-ai-ethics-opinion-60-24-update/',
+    },
+    {
+      label: 'Opinion overview: LALUM (Hebrew)',
+      url: 'https://lalumapp.com/ethics/',
     },
   ],
   personalIntro:
@@ -198,9 +240,9 @@ export const SITE_CONTENT: SiteContent = {
       title: 'Law Firm Blueprint',
       subtitle: 'Proposed AI architecture for a small Israeli law firm, 7 slides',
       files: {
-        en: `${DOCS_RELEASES_BASE}/israel-legaltech-boutique-en.pdf`,
-        ru: `${DOCS_RELEASES_BASE}/israel-legaltech-boutique-ru.pdf`,
-        he: `${DOCS_RELEASES_BASE}/israel-legaltech-boutique-he.pdf`,
+        en: `${DOCS_RELEASES_BASE}/law-firm-blueprint-en.pdf`,
+        ru: `${DOCS_RELEASES_BASE}/law-firm-blueprint-ru.pdf`,
+        he: `${DOCS_RELEASES_BASE}/law-firm-blueprint-he.pdf`,
       },
     },
     {

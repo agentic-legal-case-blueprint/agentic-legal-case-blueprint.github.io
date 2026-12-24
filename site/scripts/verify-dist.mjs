@@ -47,9 +47,9 @@ const expectedPdfs = [
   'architecture-blueprint-en.pdf',
   'architecture-blueprint-ru.pdf',
   'architecture-blueprint-he.pdf',
-  'israel-legaltech-boutique-en.pdf',
-  'israel-legaltech-boutique-ru.pdf',
-  'israel-legaltech-boutique-he.pdf',
+  'law-firm-blueprint-en.pdf',
+  'law-firm-blueprint-ru.pdf',
+  'law-firm-blueprint-he.pdf',
 ];
 
 for (const pdf of expectedPdfs) {

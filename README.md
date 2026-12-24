@@ -16,8 +16,28 @@ This repository holds the slides and the website for both parts.
 
 | Deck | English | Russian | Hebrew |
 | :--- | :--- | :--- | :--- |
-| **Law Firm Blueprint** | [EN PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-en.pdf) | [RU PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-ru.pdf) | [HE PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-he.pdf) |
+| **Law Firm Blueprint** | [EN PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/law-firm-blueprint-en.pdf) | [RU PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/law-firm-blueprint-ru.pdf) | [HE PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/law-firm-blueprint-he.pdf) |
 | **Personal system** | [EN PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-en.pdf) | [RU PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-ru.pdf) | [HE PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-he.pdf) |
+
+### Sources for the Law Firm Blueprint
+
+- [Odcanit: downloads from Net HaMishpat](https://kb.od.co.il/Article-2111)
+- [Odcanit: what is new in version 2.2](https://kb.od.co.il/Article-5430)
+- [Odcanit MCP FAQ](https://www.od.co.il/mcp-faq/)
+- [Odcanit setup video](https://www.youtube.com/watch?v=y06eQUpCRSA)
+- [Machine transcripts of hearings](https://jokopost.com/law/58704/)
+- [Nevo connector review](https://ai4law.co.il/nevo-claude-connector-pilot/)
+- [Claude Team seats](https://support.claude.com/en/articles/9266767)
+- [Zero data retention at Anthropic](https://code.claude.com/docs/en/zero-data-retention)
+- [ChatGPT Business](https://help.openai.com/en/articles/8792828)
+- [Opinion AT/60/24, Sections 1–37](https://israelbar.cld.bz/ai-based-tools-for-lawyers-opinion-60-24)
+- [Opinion overview: Pearl Cohen (English)](https://www.pearlcohen.com/israel-bar-association-issues-an-expanded-ethics-opinion-on-lawyers-use-of-ai/)
+- [Opinion overview: ai4law (Hebrew)](https://ai4law.co.il/israel-bar-ai-ethics-opinion-60-24-update/)
+- [Opinion overview: LALUM (Hebrew)](https://lalumapp.com/ethics/)
+
+Checked in December 2026.
+
+### How the PDFs are built
 
 The PDFs are built from the Markdown sources in `presentations/` and published with every release.
 
