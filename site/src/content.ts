@@ -91,7 +91,7 @@ export const SITE_CONTENT: SiteContent = {
       title: 'Google Drive',
       summary: 'Original stamped PDFs, scans, photos, and hearing audio.',
       details: [
-        'One folder per case, any file names',
+        'One folder per case; the agent adds and names the originals',
         'Mobile access and easy sharing with your lawyer',
         'Case binaries stay out of Git',
       ],
@@ -233,7 +233,7 @@ export const SITE_CONTENT: SiteContent = {
       title: 'Initialize Your First Case Workspace',
       command:
         'cp -r cases/_template cases/2026-main-claim && mkdir -p cases/2026-main-claim/inbox',
-      note: 'Fill in CASE_PROFILE.md, upload original PDFs to Google Drive, and run the case-intake skill on local copies in inbox/.',
+      note: 'Fill in CASE_PROFILE.md. Save each downloaded PDF to inbox/ under any name and ask your agent to process it. The agent names the document, adds the original to Google Drive, and writes the transcription and the card. Without Drive access, it asks you to upload the renamed file.',
     },
     {
       step: '4',
