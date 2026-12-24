@@ -6,9 +6,9 @@ const EXPECTED_PDF_NAMES = [
   'architecture-blueprint-en.pdf',
   'architecture-blueprint-ru.pdf',
   'architecture-blueprint-he.pdf',
-  'israel-legaltech-boutique-en.pdf',
-  'israel-legaltech-boutique-ru.pdf',
-  'israel-legaltech-boutique-he.pdf',
+  'law-firm-blueprint-en.pdf',
+  'law-firm-blueprint-ru.pdf',
+  'law-firm-blueprint-he.pdf',
 ];
 
 describe('static landing page content & renderer', () => {
@@ -26,12 +26,11 @@ describe('static landing page content & renderer', () => {
     }
   });
 
-  it('includes private template generate CTA and do-not-fork warning', () => {
+  it('opens with the law firm blueprint and states that it is not a working integration', () => {
     const html = renderPage(SITE_CONTENT);
-    expect(html).toContain(
-      'href="https://github.com/klimanovsky/agentic-legal-case-blueprint/generate"',
-    );
-    expect(html).toContain('Do not fork for real legal cases.');
+    expect(html).toMatch(/<h1[^>]*>\s*AI Blueprint for a Small Israeli Law Firm\s*<\/h1>/);
+    expect(html).toContain('This is not a working integration');
+    expect(html.indexOf('id="architecture"')).toBeLessThan(html.indexOf('id="personal"'));
   });
 
   it('renders readable brand header title and opens only external links in a new tab', () => {
@@ -40,7 +39,7 @@ describe('static landing page content & renderer', () => {
     expect(html).not.toContain('>agentic-legal-case-blueprint<');
 
     const anchorTags = [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
-    expect(anchorTags.length).toBeGreaterThanOrEqual(23);
+    expect(anchorTags.length).toBeGreaterThanOrEqual(20);
 
     for (const tag of anchorTags) {
       const hrefMatch = tag.match(/href="([^"]+)"/);
@@ -58,21 +57,26 @@ describe('static landing page content & renderer', () => {
     }
   });
 
-  it('renders the Israel LegalTech Boutique companion section with 4 layers, AT/60/24, and Odcanit MCP video link', () => {
+  it('states the known limits of the vendor products', () => {
     const html = renderPage(SITE_CONTENT);
-    expect(html).toContain('id="israel-boutique"');
-    expect(html).toContain('href="#israel-boutique"');
-    expect(html).toContain('Net HaMishpat');
-    expect(html).toContain('Odcanit / Techdin One');
-    expect(html).toContain('Nevo / Techdin Legal');
-    expect(html).toContain('AT/60/24');
-    expect(html).toContain('https://www.youtube.com/watch?v=y06eQUpCRSA');
+    expect(html).toContain('מידור');
+    expect(html).toContain('read-only mode');
+    expect(html).toContain('do not include zero data retention');
+    expect(html).toContain('untrusted data');
+    expect(html).toContain('may create a rebuttable presumption');
   });
 
-  it('reflects multi-case cases/<slug>/ architecture, guardrails, and dual licensing', () => {
+  it('puts rules before any client data in the rollout', () => {
+    const titles = SITE_CONTENT.rollout.map((step) => step.title);
+    expect(titles[0]).toBe('Rules');
+    expect(titles.indexOf('Vendors')).toBeLessThan(
+      titles.indexOf('A test case, then one real case, read-only'),
+    );
+  });
+
+  it('links to the personal template and shows both licenses', () => {
     const html = renderPage(SITE_CONTENT);
-    expect(html).toContain('cases/&lt;slug&gt;/');
-    expect(html).toContain('verify_repo.py');
+    expect(html).toContain('href="https://github.com/klimanovsky/agentic-legal-case-blueprint"');
     expect(html).toContain('© 2026 Leonid Klimanovsky');
     expect(html).toContain('Code: MIT · Presentations: CC BY 4.0');
   });

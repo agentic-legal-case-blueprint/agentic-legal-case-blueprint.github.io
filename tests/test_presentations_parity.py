@@ -8,7 +8,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PRESENTATIONS_DIR = REPO_ROOT / "presentations"
-EXPECTED_DECKS = ("blueprint", "israel-legaltech")
+EXPECTED_DECKS = {"blueprint": 6, "israel-legaltech": 7}
 EXPECTED_LANGS = ("en", "ru", "he")
 ODCANIT_YOUTUBE_URL = "https://www.youtube.com/watch?v=y06eQUpCRSA"
 REPO_URL = "https://github.com/klimanovsky/agentic-legal-case-blueprint"
@@ -23,8 +23,8 @@ def count_marp_slides(markdown_text: str) -> int:
 
 
 class TestPresentationsParity(unittest.TestCase):
-    def test_all_decks_have_en_ru_he_with_exact_six_slides_and_attribution(self) -> None:
-        for deck in EXPECTED_DECKS:
+    def test_all_decks_have_en_ru_he_with_expected_slides_and_attribution(self) -> None:
+        for deck, slide_count in EXPECTED_DECKS.items():
             for lang in EXPECTED_LANGS:
                 deck_file = PRESENTATIONS_DIR / deck / f"{lang}.md"
                 self.assertTrue(deck_file.is_file(), f"Missing deck file: {deck_file}")
@@ -32,8 +32,8 @@ class TestPresentationsParity(unittest.TestCase):
 
                 self.assertEqual(
                     count_marp_slides(text),
-                    6,
-                    f"{deck_file} must have exactly 6 slides",
+                    slide_count,
+                    f"{deck_file} must have exactly {slide_count} slides",
                 )
                 self.assertIn("theme: case-blueprint", text)
                 self.assertIn("© 2026 Leonid Klimanovsky", text, f"Missing copyright in {deck_file}")

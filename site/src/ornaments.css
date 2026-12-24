@@ -31,21 +31,15 @@ main section[id] h2::after {
 #architecture article li > span:first-child { color: #8a2a2a; font-weight: 700; }
 #presentations th { border-bottom: 3px solid #8a2a2a; }
 #presentations tbody td:first-child { border-inline-start: 3px solid #8a2a2a; }
-#quick-start ol > li > div > span {
+#rollout ol > li > div > span {
   display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
   width: 2rem; height: 2rem; background: #1b2a4a; color: #fbf7ec;
   border-radius: 3px; box-shadow: 0 2px 0 #8a2a2a;
-}
-#quick-start pre {
-  border-inline-start: 3px solid #8a2a2a;
-  background-image: linear-gradient(rgba(216,209,192,.23) 1px, transparent 1px),
-    linear-gradient(to right, rgba(216,209,192,.23) 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 [dir="rtl"] main > section:first-child::after { background: linear-gradient(to left, #d9b166 0 96px, #35466d 96px); }
 [dir="rtl"] main section[id] h2::after { background: linear-gradient(to left, #8a2a2a 0 24px, #d8d1c0 24px); }
 @media (max-width: 639px) { main > section:first-child::before { font-size: 20rem; } }
 @media print {
   main > section:first-child::before { display: none; }
-  main > section:first-child, #quick-start pre { background-image: none; }
+  main > section:first-child { background-image: none; }
 }

@@ -77,9 +77,8 @@ main > section:first-child > div:last-child { background: #1c2a4b; border-color:
 #presentations th:first-child { padding-inline-start: .75rem; }
 #presentations tbody td:first-child { padding-inline-start: .75rem; }
 #presentations tbody tr:nth-child(even) { background: #f0ebdf; }
-#guardrails li { border-inline-start: 3px solid #8a2a2a; }
-#quick-start ol > li { background: #f3efe5; border-radius: 4px; }
-#quick-start pre { background: #fbfaf6; direction: ltr; unicode-bidi: isolate; text-align: left; }
+#risks li { border-inline-start: 3px solid #8a2a2a; }
+#rollout ol > li { background: #f3efe5; border-radius: 4px; }
 main a:focus-visible, header a:focus-visible, footer a:focus-visible { outline: 3px solid #9a7422; outline-offset: 4px; }
 footer { background: #f0ebdf; }
 [dir="rtl"] main { text-align: start; }

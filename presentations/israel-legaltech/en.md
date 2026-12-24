@@ -2,83 +2,112 @@
 marp: true
 theme: case-blueprint
 paginate: true
-header: "LegalTech + AI Architecture — Israeli Boutique Law Firm (1–5 Lawyers)"
-footer: "© 2026 Leonid Klimanovsky · AT/60/24 (Sept 18, 2026) · [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) · CC BY 4.0"
+header: "Law Firm Blueprint — AI for a Small Israeli Law Firm"
+footer: "© 2026 Leonid Klimanovsky · Proposed design, not a working integration · [agentic-legal-case-blueprint.github.io](https://agentic-legal-case-blueprint.github.io/) · CC BY 4.0"
 ---
 
 <!-- _class: lead -->
 
-# LegalTech + AI Architecture
-## Practical System Blueprint for Boutique Law Firms in Israel (1–5 Lawyers)
+# Law Firm Blueprint
+## AI Architecture for a Small Israeli Law Firm
 
-**Unifying Net HaMishpat (`נט המשפט`), Practice Management (`עודכנית` / `Techdin One`), Verified Legal Research (`נבו` / `טקדין`), and Closed AI via MCP**
+**Connecting Net HaMishpat (`נט המשפט`), Odcanit (`עודכנית`), Nevo (`נבו`), and a business AI assistant through MCP**
 
-> Moving from fragmented ad-hoc chats to a closed, auditable, and ethics-compliant legal workflow.
+> **Status: research and proposed design.** This is not a working integration, and it has not been tested with Odcanit. Product facts come from vendor pages and public sources, checked in December 2026.
 
 ---
 
-## 1. Four-Layer Israeli Boutique Architecture
+## 1. Four Layers, with a Lawyer at the End
 
 ```text
 [1. Courts: Net HaMishpat (נט המשפט)]
-  • Auto-sync of filings, court decisions, hearing dates & machine transcripts (תמליל מכונה)
-          │
-          ▼
-[2. Practice Core (LPMS / DMS)]  ──► Odcanit Platinum 2.2 (עודכנית) or Techdin One
-  • Case files, deadlines, time billing, document vault & strict user permissions
-          │
-          ├──► [3. Verified Legal Databases] ──► Nevo (נבו) / Techdin Legal (טקדין)
-          │                                       • Verified statutes & 8M+ court decisions
-          ▼  (Secured MCP Protocol / OAuth 2.0 + Lawyer-Level Access Control)
-[4. Closed AI Workspace]  ──► Claude Team / ChatGPT Business / Microsoft Copilot
-  • Standardized office Skills (repeatable workflows)
-  • Mandatory lawyer verification of every source citation before court submission
+   filings, decisions, hearing dates, machine transcripts (תמליל מכונה)
+        │
+        ▼  downloaded by Odcanit
+[2. Practice management: Odcanit (עודכנית)]  the firm's only system of record
+   cases, documents, calendar, billing, permissions, change log
+        │  ▲
+   read │  │ write: off at first, later only with a lawyer's approval
+        ▼  │
+[3. AI assistant: Claude Team]  ◄── search and links ──►  [4. Legal research: Nevo (נבו)]
+   summaries, research notes, first drafts                   decisions and legislation
+        │
+        ▼
+[Lawyer]  opens every source, approves every action, files with the court
 ```
 
----
-
-## 2. Key Production Integrations (2026 Standard)
-
-* **Courts -> Office Core (`נט המשפט`):**
-  * **Odcanit** integration automatically pulls new court decisions, motions, and protocols into the exact case file and updates the office calendar.
-  * Since January 2026, `נט המשפט` delivers automated hearing transcripts (**`תמליל מכונה`**)—audio plus synchronized PDF text ready for immediate indexing.
-* **Office Base <-> AI via MCP:**
-  * **Odcanit Platinum 2.2** provides an official **MCP connector** (`ai.od.co.il/mcp`, OAuth 2.0) linking cases, tasks, calendar, and billing directly to Claude, ChatGPT, Copilot, or Gemini—strictly enforcing each lawyer's existing permissions and audit logs.
-  * Official setup video guide: [Connecting Odcanit to AI via MCP (YouTube)](https://www.youtube.com/watch?v=y06eQUpCRSA)
-  * **Alternative Integrated Stack:** **Techdin One** + **Techdin Legal** (8M+ Israeli rulings, multi-thousand-page case analysis, contract review; ISO 27001 / 27017 / 27018 certified).
-* **Grounded Legal Research (No Hallucinated Precedents):**
-  * **Nevo MCP** (`stream.nevo.co.il/mcp/nevo`) connects directly to Claude for natural-language Hebrew legal research with clickable links back to the original ruling in Nevo.
+The firm keeps working in Odcanit and Word. Nobody needs Git or Markdown, and there is no second archive.
 
 ---
 
-## 3. Ethics & Compliance: Opinion `AT/60/24` (Updated Sept 18, 2026)
+## 2. What the Products Do Today
 
-The Israel Bar Association National Ethics Committee updated Opinion **AT/60/24** (את/60/24), establishing binding professional expectations (non-compliance creates a presumption of an ethical violation):
+| Connection | What it does | Limits to plan for |
+| :--- | :--- | :--- |
+| **Net HaMishpat → Odcanit** | Downloads new decisions, motions, and hearing minutes into the case file and updates the calendar | The computer must be on, and the case needs its court number. Compare with the court site regularly |
+| **Machine transcripts** (`תמליל מכונה`) | Hearing audio with synchronized text, since January 2026 | Only courtrooms with a recording system. Nobody has proofread the text |
+| **Odcanit MCP** (`ai.od.co.il/mcp`, version 2.2) | Lets an AI assistant read cases, tasks, and the calendar, and also **add, change, and delete records and send SMS**. Actions are logged | **Ethical walls (`מידור`) are not enforced** through this connection. A read-only mode is available |
+| **Nevo MCP** (`stream.nevo.co.il/mcp/nevo`) | Legal research in plain Hebrew, with links to the source in Nevo | A free pilot for subscribers, with no announced end date or price. Documented for Claude only |
 
-1. **Closed AI Contours Only for Client Data:** Uploading restricted client information (**`מידע מוגבל`**) to open consumer AI tools is prohibited without prior, explicit, and specific informed client consent (a generic engagement-letter clause is insufficient). Use business/enterprise tiers (**Team / Business / Enterprise**) with contractual zero-training guarantees.
-2. **Zero Tolerance for Unverified Citations (Sec. 35):** No filing, factual claim, or legal precedent generated or surfaced by AI may be submitted to a court without personal verification against the primary source by the lawyer.
-3. **No Autonomous Legal Agents (Sec. 52):** AI agents may not independently manage cases, advise clients, or submit filings; only bounded, logged, reversible technical actions under human oversight are permitted.
+Sources: [Net HaMishpat download guide](https://kb.od.co.il/Article-2111) · [machine transcripts](https://jokopost.com/law/58704/) · [Odcanit 2.2](https://kb.od.co.il/Article-5430) · [Odcanit MCP FAQ](https://www.od.co.il/mcp-faq/) · [Odcanit setup video](https://www.youtube.com/watch?v=y06eQUpCRSA) · [Nevo connector review](https://ai4law.co.il/nevo-claude-connector-pilot/)
+
+---
+
+## 3. Risks and Safeguards
+
+| Risk | Safeguard |
+| :--- | :--- |
+| **Ethical walls do not work through MCP.** A lawyer could reach a case that is closed to them in Odcanit | If the firm has such cases, do not connect Odcanit until the vendor enforces `מידור` |
+| **The AI can change or delete records and send SMS** | Start in read-only mode. Later, allow writing only when a lawyer approves each action. Never allow deletion or SMS |
+| **Instructions hidden in the other side's documents** (prompt injection) | Treat every incoming document as untrusted data. Plant such instructions in a test case and check that the AI ignores them |
+| **The AI provider stores client data** | Require a contract with no training on the firm's data. Check retention and deletion separately: Claude Team and self-serve ChatGPT Business do not include zero data retention |
+| **Wrong or invented citations** | A lawyer opens every cited decision in Nevo before using it |
+| **A research question reveals the case** | Ask Nevo about the legal issue, without names or identifying facts |
+
+Sources: [Odcanit MCP FAQ](https://www.od.co.il/mcp-faq/) · [zero data retention at Anthropic](https://code.claude.com/docs/en/zero-data-retention) · [ChatGPT Business](https://help.openai.com/en/articles/8792828)
 
 ---
 
 <!-- _class: compact -->
 
-## 4. Recommended Stack for a Boutique Firm (1–5 Lawyers)
+## 4. Ethics: Opinion `AT/60/24` (Updated Sept 18, 2026)
 
-| Functional Layer | Primary Recommended Option | Alternative Option | Governance Controls |
-| :--- | :--- | :--- | :--- |
-| **Practice Management & Courts** | **Odcanit (`עודכנית`)** + `נט המשפט` module | **Techdin One** (unified practice + legal suite) | Role-based permissions, 2FA, centralized backup |
-| **Verified Legal Research** | **Nevo (`נבו`)** + Nevo MCP connector | **Techdin Legal (`טקדין`)** | Mandatory click-through verification in primary DB |
-| **Closed AI Workspace** | **Claude Team** or **ChatGPT Business** | **Microsoft 365 Copilot** (Word/Outlook native) | ZDR / no-training contract, zero consumer accounts |
-| **Repeatable Office Workflows** | 3–5 standardized **Office Skills** (order summary, precedent research, contract checklist) | Shared verified prompt playbooks | Human-in-the-Loop sign-off before client/court use |
+The National Ethics Committee of the Israel Bar Association updated Opinion **AT/60/24** (`את/60/24`). Failure to follow it may create a rebuttable presumption of an ethics violation (Sec. 4).
+
+1. **Restricted client information (`מידע מוגבל`)** may not go into an open AI tool without the client's informed, explicit, and specific consent. Whether a tool is closed depends on the contract, the account, and the settings, not on the name of the plan.
+2. **The client's consent does not cover other people.** Case files also contain data about the other side and witnesses.
+3. **Every AI output is checked before use,** not only before filing. In court, the lawyer personally verifies every source (Sec. 35).
+4. **No independent AI lawyers.** An AI agent may not make material decisions, advise clients, or file documents without a lawyer's approval.
+5. **The firm needs its own rules:** approved tools, staff training, vendor checks, and access controls.
+
+> A short summary, not legal or ethics advice. Read the [opinion itself](https://israelbar.cld.bz/ai-based-tools-for-lawyers-opinion-60-24) before relying on it. Privacy law applies separately. Summaries: [Pearl Cohen](https://www.pearlcohen.com/israel-bar-association-issues-an-expanded-ethics-opinion-on-lawyers-use-of-ai/), [ai4law](https://ai4law.co.il/israel-bar-ai-ethics-opinion-60-24-update/), [LALUM](https://lalumapp.com/ethics/).
 
 ---
 
-## 5. Practical 4-Step Rollout Roadmap
+## 5. One Set of Tools, Introduced Step by Step
 
-1. **Tool & Privacy Audit (Week 1):** Inventory every AI tool used in the office; classify each as *closed* (contractual ZDR / no training) or *open*, and ban open tools for restricted client records.
-2. **Connect the Closed Contour (Week 2):** Provision a business AI tier (**Claude Team** / **ChatGPT Business**) and activate official MCP connectors for **Odcanit** (`ai.od.co.il/mcp`) and **Nevo** (`stream.nevo.co.il/mcp/nevo`).
-3. **Standardize 3 Core Office Skills (Week 3):** Encode repeatable templates—*Judicial Order Summary*, *Hebrew Precedent Research Brief*, and *Contract Risk Review*—so every lawyer gets consistent, citation-backed output.
-4. **Policy & Engagement Alignment (Week 4):** Adopt a concise internal verification protocol aligned with **AT/60/24** (primary-source sign-off checklist) and update client engagement language where needed.
+**Tools:** Odcanit in read-only mode + Nevo + Claude Team. Claude is the first choice because the Nevo connector is documented only for it. Claude Team needs [at least two members](https://support.claude.com/en/articles/9266767); a lawyer working alone can take ChatGPT Business, which [starts at one seat](https://help.openai.com/en/articles/8792828), and search Nevo by hand.
 
-> **Source & License:** [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) · © 2026 Leonid Klimanovsky (`CC BY 4.0`). Informational architecture overview only—not formal legal or ethics advice.
+1. **Rules.** Decide which tools are allowed, which data is off limits, who is responsible, and when to tell the client.
+2. **Vendors.** Check contracts, retention, deletion, training on data, and account settings.
+3. **Research without client data.** Use Nevo with a checklist for opening and confirming every source.
+4. **A test case, then one real case, read-only.** Check permissions, the change log, and planted instructions before any real data.
+5. **One repeatable task:** a summary of a court decision. Compare 20 summaries with the originals and write down the errors.
+6. **More cases and tasks,** only after the previous step has worked.
+
+> Move on when a step has produced results, not when a week has passed.
+
+---
+
+## 6. What Has Been Checked, and What Has Not
+
+| Checked in public sources | Not checked |
+| :--- | :--- |
+| Odcanit: connector address, sign-in, permission limits, read-only mode, change log | Nothing here has been run with Odcanit or with a real firm's data |
+| Nevo: pilot terms and supported plans | Whether the Nevo connector works with ChatGPT |
+| Claude Team and ChatGPT Business: seats, training on data, zero data retention | **Techdin** (`טקדין`) as an alternative: its links to Net HaMishpat and AI tools |
+| Opinion AT/60/24, Sections 1–37 | The later sections, which were read only in summaries |
+
+**How I built this for myself.** The same ideas are built into my template for organizing a personal court case: documents are untrusted data, answers cite the page, and a script checks the quotes. It has been tested on a fictional case. The code is open: [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint).
+
+> © 2026 Leonid Klimanovsky (`CC BY 4.0`). An independent project, not affiliated with the vendors named here.
