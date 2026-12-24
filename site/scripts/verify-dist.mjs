@@ -39,14 +39,14 @@ assert.ok(
 );
 assert.ok(html.includes('name="twitter:card"'), 'Missing twitter:card meta tag');
 assert.ok(
-  html.includes('href="https://github.com/klimanovsky/agentic-legal-case-blueprint"'),
+  html.includes('href="https://github.com/klimanovsky/agentic-legal-case-template"'),
   'Missing personal template link in built HTML',
 );
 
 const expectedPdfs = [
-  'architecture-blueprint-en.pdf',
-  'architecture-blueprint-ru.pdf',
-  'architecture-blueprint-he.pdf',
+  'legal-case-template-en.pdf',
+  'legal-case-template-ru.pdf',
+  'legal-case-template-he.pdf',
   'law-firm-blueprint-en.pdf',
   'law-firm-blueprint-ru.pdf',
   'law-firm-blueprint-he.pdf',

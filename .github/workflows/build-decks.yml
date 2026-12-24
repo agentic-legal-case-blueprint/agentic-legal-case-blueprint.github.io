@@ -39,13 +39,13 @@ jobs:
               --theme-set presentations/tokens.css \
               --theme-set presentations/theme.css \
               --allow-local-files --pdf \
-              "presentations/blueprint/${lang}.md" \
-              -o "dist/architecture-blueprint-${lang}.pdf"
+              "presentations/legal-case-template/${lang}.md" \
+              -o "dist/legal-case-template-${lang}.pdf"
             npx marp \
               --theme-set presentations/tokens.css \
               --theme-set presentations/theme.css \
               --allow-local-files --pdf \
-              "presentations/israel-legaltech/${lang}.md" \
+              "presentations/law-firm-blueprint/${lang}.md" \
               -o "dist/law-firm-blueprint-${lang}.pdf"
           done
           ls -lh dist/

@@ -3,9 +3,9 @@ import { SITE_CONTENT } from './content';
 import { escapeHtml, renderPage } from './render';
 
 const EXPECTED_PDF_NAMES = [
-  'architecture-blueprint-en.pdf',
-  'architecture-blueprint-ru.pdf',
-  'architecture-blueprint-he.pdf',
+  'legal-case-template-en.pdf',
+  'legal-case-template-ru.pdf',
+  'legal-case-template-he.pdf',
   'law-firm-blueprint-en.pdf',
   'law-firm-blueprint-ru.pdf',
   'law-firm-blueprint-he.pdf',
@@ -76,7 +76,7 @@ describe('static landing page content & renderer', () => {
 
   it('links to the personal template and shows both licenses', () => {
     const html = renderPage(SITE_CONTENT);
-    expect(html).toContain('href="https://github.com/klimanovsky/agentic-legal-case-blueprint"');
+    expect(html).toContain('href="https://github.com/klimanovsky/agentic-legal-case-template"');
     expect(html).toContain('© 2026 Leonid Klimanovsky');
     expect(html).toContain('Code: MIT · Presentations: CC BY 4.0');
   });

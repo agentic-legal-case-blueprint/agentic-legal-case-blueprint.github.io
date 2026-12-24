@@ -2,13 +2,13 @@
 marp: true
 theme: case-blueprint
 paginate: true
-header: "Agentic Legal Case Blueprint — Your Case in Order"
-footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) · CC BY 4.0"
+header: "Agentic Legal Case Template — Your Case in Order"
+footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-case-template](https://github.com/klimanovsky/agentic-legal-case-template) · CC BY 4.0"
 ---
 
 <!-- _class: lead -->
 
-# Agentic Legal Case Blueprint
+# Agentic Legal Case Template
 ## A Structured, Searchable Working Copy of Your Court Case
 
 **Google Drive + Private GitHub (`cases/<slug>/`) + Markdown + Open Agent Skills (`AGENTS.md` / `SKILL.md`)**
@@ -96,4 +96,4 @@ The procedures are plain text in the Control Plane and are not tied to one AI en
   * recorded contradictions of the opponent, with the page of each side.
 * **Easy to Share with Your Lawyer:** You send facts with page references and links to the PDFs. Your lawyer does not need Git, Markdown, or a terminal.
 
-> **Open Blueprint:** [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) — Code: MIT · Slides: CC BY 4.0 · © 2026 Leonid Klimanovsky. Use it as a template for your own private repository.
+> **Open Template:** [github.com/klimanovsky/agentic-legal-case-template](https://github.com/klimanovsky/agentic-legal-case-template) — Code: MIT · Slides: CC BY 4.0 · © 2026 Leonid Klimanovsky. Use it as a template for your own private repository.

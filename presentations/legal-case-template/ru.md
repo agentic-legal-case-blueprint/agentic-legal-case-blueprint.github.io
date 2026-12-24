@@ -2,13 +2,13 @@
 marp: true
 theme: case-blueprint
 paginate: true
-header: "Agentic Legal Case Blueprint — Порядок в вашем деле"
-footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) · CC BY 4.0"
+header: "Agentic Legal Case Template — Порядок в вашем деле"
+footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-case-template](https://github.com/klimanovsky/agentic-legal-case-template) · CC BY 4.0"
 ---
 
 <!-- _class: lead -->
 
-# Agentic Legal Case Blueprint
+# Agentic Legal Case Template
 ## Структурированная рабочая копия судебного дела с поиском
 
 **Google Drive + Private GitHub (`cases/<slug>/`) + Markdown + Open Agent Skills (`AGENTS.md` / `SKILL.md`)**
@@ -96,4 +96,4 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
   * записанные противоречия оппонента со страницами обеих сторон.
 * **Легко передать адвокату:** вы отправляете факты с номерами страниц и ссылки на PDF. Git, Markdown и терминал адвокату не нужны.
 
-> **Открытый шаблон:** [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) — Код: MIT · Слайды: CC BY 4.0 · © 2026 Leonid Klimanovsky. Используйте его как шаблон для своего приватного репозитория.
+> **Открытый шаблон:** [github.com/klimanovsky/agentic-legal-case-template](https://github.com/klimanovsky/agentic-legal-case-template) — Код: MIT · Слайды: CC BY 4.0 · © 2026 Leonid Klimanovsky. Используйте его как шаблон для своего приватного репозитория.

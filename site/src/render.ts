@@ -96,7 +96,7 @@ export function renderPage(content: SiteContent): string {
         </a>
         <nav aria-label="Primary" class="flex items-center gap-5 text-xs font-medium text-secondary">
           <a href="#architecture" class="hover:text-primary">Law Firm Blueprint</a>
-          <a href="#personal" class="hover:text-primary">Personal System</a>
+          <a href="#personal" class="hover:text-primary">Personal Template</a>
           <a href="#presentations" class="hover:text-primary">Presentations</a>
           <a href="${escapeHtml(content.docsRepoUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-accent hover:text-primary">GitHub</a>
         </nav>
@@ -211,7 +211,7 @@ export function renderPage(content: SiteContent): string {
 
       <section id="personal" class="border-b border-line py-14">
         <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
-          Personal System
+          Agentic Legal Case Template
         </h2>
         <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
           How I built this for myself
@@ -281,7 +281,7 @@ export function renderPage(content: SiteContent): string {
       <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs text-muted">
         <p>© ${content.year} ${escapeHtml(content.author)} · Code: MIT · Presentations: CC BY 4.0</p>
         <div class="flex items-center gap-4 font-mono">
-          <a href="${escapeHtml(content.templateRepoUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Personal System</a>
+          <a href="${escapeHtml(content.templateRepoUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Case Template</a>
           <a href="${escapeHtml(content.docsRepoUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Site and Slides</a>
         </div>
       </div>
