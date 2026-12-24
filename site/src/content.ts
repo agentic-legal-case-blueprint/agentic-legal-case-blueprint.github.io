@@ -61,7 +61,7 @@ const DOCS_RELEASES_BASE =
 
 export const SITE_CONTENT: SiteContent = {
   siteUrl: 'https://agentic-legal-case-blueprint.github.io/',
-  templateRepoUrl: 'https://github.com/klimanovsky/agentic-legal-case-blueprint',
+  templateRepoUrl: 'https://github.com/klimanovsky/agentic-legal-case-template',
   docsRepoUrl:
     'https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io',
   projectName: 'Agentic Legal Case Blueprint',
@@ -229,7 +229,7 @@ export const SITE_CONTENT: SiteContent = {
     },
   ],
   personalIntro:
-    'The same ideas are built into a template for organizing your own court case. It has working code and has been tested on a fictional case. It is a personal system, not a tool for law firms.',
+    'The same ideas are built into Agentic Legal Case Template, a personal system for organizing your own court case. It has working code and has been tested on a fictional case. It is not a tool for law firms.',
   personalLayers: [
     'Google Drive keeps the original PDFs.',
     'A private GitHub repository keeps the text, one folder per case, with page numbers.',
@@ -246,12 +246,12 @@ export const SITE_CONTENT: SiteContent = {
       },
     },
     {
-      title: 'Personal System',
-      subtitle: 'How the template for your own court case works, 6 slides',
+      title: 'Agentic Legal Case Template',
+      subtitle: 'A personal system for organizing your own court case, 6 slides',
       files: {
-        en: `${DOCS_RELEASES_BASE}/architecture-blueprint-en.pdf`,
-        ru: `${DOCS_RELEASES_BASE}/architecture-blueprint-ru.pdf`,
-        he: `${DOCS_RELEASES_BASE}/architecture-blueprint-he.pdf`,
+        en: `${DOCS_RELEASES_BASE}/legal-case-template-en.pdf`,
+        ru: `${DOCS_RELEASES_BASE}/legal-case-template-ru.pdf`,
+        he: `${DOCS_RELEASES_BASE}/legal-case-template-he.pdf`,
       },
     },
   ],

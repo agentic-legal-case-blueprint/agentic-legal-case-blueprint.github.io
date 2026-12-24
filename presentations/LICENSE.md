@@ -9,7 +9,7 @@ The presentation decks in `presentations/` (Markdown sources, compiled PDFs) and
 - **Adapt** — remix, transform, and build upon the material for any purpose, even commercially.
 
 ## Under the following terms:
-- **Attribution** — You must give appropriate credit to **Leonid Klimanovsky**, provide a link to the original repository (`https://github.com/klimanovsky/agentic-legal-case-blueprint`) and to the license (`https://creativecommons.org/licenses/by/4.0/`), and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+- **Attribution** — You must give appropriate credit to **Leonid Klimanovsky**, provide a link to the original repository (`https://github.com/klimanovsky/agentic-legal-case-template`) and to the license (`https://creativecommons.org/licenses/by/4.0/`), and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
 - **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
 
 ## Full Legal Text

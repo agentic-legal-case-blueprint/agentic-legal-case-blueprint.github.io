@@ -98,6 +98,6 @@ footer: "© 2026 Leonid Klimanovsky · הצעת תכנון, לא אינטגרצ�
 | `Claude Team` ו-`ChatGPT Business`: מספר משתמשים, אימון על נתונים, `ZDR` | **טקדין** (`Techdin`) כחלופה: החיבור שלה לנט המשפט ולכלי `AI` |
 | גילוי דעת את/60/24, סעיפים 1–37 | הסעיפים הבאים, שנקראו בתקצירים בלבד |
 
-**איך בניתי את זה לעצמי.** אותם רעיונות מוטמעים בתבנית שלי לניהול תיק משפטי אישי: מסמכים הם מידע לא מהימן, התשובות מפנות לעמוד, וסקריפט בודק את הציטוטים. התבנית נבדקה על תיק בדיוני. הקוד פתוח: [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint).
+**איך בניתי את זה לעצמי.** אותם רעיונות מוטמעים ב-`Agentic Legal Case Template`, התבנית שלי לניהול תיק משפטי אישי: מסמכים הם מידע לא מהימן, התשובות מפנות לעמוד, וסקריפט בודק את הציטוטים. התבנית נבדקה על תיק בדיוני. הקוד פתוח: [github.com/klimanovsky/agentic-legal-case-template](https://github.com/klimanovsky/agentic-legal-case-template).
 
 > `© 2026 Leonid Klimanovsky` (`CC BY 4.0`). פרויקט עצמאי, ללא קשר לספקים הנזכרים כאן.

@@ -108,6 +108,6 @@ The National Ethics Committee of the Israel Bar Association updated Opinion **AT
 | Claude Team and ChatGPT Business: seats, training on data, zero data retention | **Techdin** (`טקדין`) as an alternative: its links to Net HaMishpat and AI tools |
 | Opinion AT/60/24, Sections 1–37 | The later sections, which were read only in summaries |
 
-**How I built this for myself.** The same ideas are built into my template for organizing a personal court case: documents are untrusted data, answers cite the page, and a script checks the quotes. It has been tested on a fictional case. The code is open: [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint).
+**How I built this for myself.** The same ideas are built into Agentic Legal Case Template, my personal system for organizing a court case: documents are untrusted data, answers cite the page, and a script checks the quotes. It has been tested on a fictional case. The code is open: [github.com/klimanovsky/agentic-legal-case-template](https://github.com/klimanovsky/agentic-legal-case-template).
 
 > © 2026 Leonid Klimanovsky (`CC BY 4.0`). An independent project, not affiliated with the vendors named here.

@@ -8,10 +8,10 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PRESENTATIONS_DIR = REPO_ROOT / "presentations"
-EXPECTED_DECKS = {"blueprint": 6, "israel-legaltech": 7}
+EXPECTED_DECKS = {"legal-case-template": 6, "law-firm-blueprint": 7}
 EXPECTED_LANGS = ("en", "ru", "he")
 ODCANIT_YOUTUBE_URL = "https://www.youtube.com/watch?v=y06eQUpCRSA"
-REPO_URL = "https://github.com/klimanovsky/agentic-legal-case-blueprint"
+REPO_URL = "https://github.com/klimanovsky/agentic-legal-case-template"
 
 
 def count_marp_slides(markdown_text: str) -> int:
@@ -48,7 +48,7 @@ class TestPresentationsParity(unittest.TestCase):
                         f"Missing `<!-- _class: lead rtl -->` in {deck_file}",
                     )
 
-                if deck == "israel-legaltech":
+                if deck == "law-firm-blueprint":
                     self.assertIn(
                         ODCANIT_YOUTUBE_URL,
                         text,

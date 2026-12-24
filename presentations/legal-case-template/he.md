@@ -3,13 +3,13 @@ marp: true
 theme: case-blueprint
 class: rtl
 paginate: true
-header: "Agentic Legal Case Blueprint — סדר בתיק שלך"
-footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) · CC BY 4.0"
+header: "Agentic Legal Case Template — סדר בתיק שלך"
+footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-case-template](https://github.com/klimanovsky/agentic-legal-case-template) · CC BY 4.0"
 ---
 
 <!-- _class: lead rtl -->
 
-# Agentic Legal Case Blueprint
+# Agentic Legal Case Template
 ## עותק עבודה מובנה של התיק המשפטי, עם חיפוש
 
 **`Google Drive` + `Private GitHub` (`cases/<slug>/`) + `Markdown` + `Open Agent Skills` (`AGENTS.md` / `SKILL.md`)**
@@ -86,4 +86,4 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
   * סתירות מתועדות של הצד שכנגד, עם מספר העמוד של כל צד.
 * **קל להעביר לעורך הדין:** שולחים עובדות עם מספרי עמודים וקישורים לקובצי ה-`PDF`. עורך הדין אינו צריך `Git`, `Markdown` או טרמינל.
 
-> **תבנית פתוחה:** [github.com/klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint) — קוד: `MIT` · מצגות: `CC BY 4.0` · `© 2026 Leonid Klimanovsky`. אפשר להשתמש בה כתבנית למאגר פרטי משלך.
+> **תבנית פתוחה:** [github.com/klimanovsky/agentic-legal-case-template](https://github.com/klimanovsky/agentic-legal-case-template) — קוד: `MIT` · מצגות: `CC BY 4.0` · `© 2026 Leonid Klimanovsky`. אפשר להשתמש בה כתבנית למאגר פרטי משלך.

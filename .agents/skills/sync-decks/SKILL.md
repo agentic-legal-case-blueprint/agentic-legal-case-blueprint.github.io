@@ -10,7 +10,7 @@ description: >
 # Skill: Multilingual Presentation Sync (`sync-decks`)
 
 ## Canonical Source of Truth
-- `presentations/blueprint/en.md` and `presentations/israel-legaltech/en.md` are the **only canonical masters**.
+- `presentations/legal-case-template/en.md` and `presentations/law-firm-blueprint/en.md` are the **only canonical masters**.
 - Never edit structure or facts solely in `ru.md` or `he.md`; update `en.md` first, then run this skill.
 - Visual restyling (e.g., exported from Lovable) goes exclusively into `presentations/tokens.css` and `presentations/fonts/` — never hardcode colors or font families inside `.md` slides.
 
@@ -47,14 +47,14 @@ description: >
          --theme-set presentations/tokens.css \
          --theme-set presentations/theme.css \
          --allow-local-files --pdf \
-         "presentations/blueprint/${lang}.md" \
-         -o "dist/architecture-blueprint-${lang}.pdf"
+         "presentations/legal-case-template/${lang}.md" \
+         -o "dist/legal-case-template-${lang}.pdf"
        npx --yes @marp-team/marp-cli \
          --theme-set presentations/tokens.css \
          --theme-set presentations/theme.css \
          --allow-local-files --pdf \
-         "presentations/israel-legaltech/${lang}.md" \
+         "presentations/law-firm-blueprint/${lang}.md" \
          -o "dist/law-firm-blueprint-${lang}.pdf"
      done
      ```
-   - Verify every built PDF has the expected number of pages (6 for `blueprint`, 7 for `israel-legaltech`) and that no slide overflows. Delete `dist/` before committing.
+   - Verify every built PDF has the expected number of pages (6 for `legal-case-template`, 7 for `law-firm-blueprint`) and that no slide overflows. Delete `dist/` before committing.
