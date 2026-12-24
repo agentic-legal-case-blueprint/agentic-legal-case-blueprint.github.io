@@ -10,14 +10,14 @@
   <rect x="0" y="0" width="220" height="5" fill="#8a2a2a"/>
   <rect x="220" y="0" width="1060" height="5" fill="#d8d1c0"/>
   <text x="1090" y="475" text-anchor="middle" font-family="'Noto Serif', Georgia, serif" font-weight="700" font-size="510" fill="#1b2a4a" fill-opacity="0.06">§</text>
-  <text x="86" y="84" font-family="'Noto Sans Mono', ui-monospace, monospace" font-weight="700" font-size="22" letter-spacing="3.3" fill="#8a2a2a">PUBLIC GITHUB TEMPLATE</text>
+  <text x="86" y="84" font-family="'Noto Sans Mono', ui-monospace, monospace" font-weight="700" font-size="22" letter-spacing="3.3" fill="#8a2a2a">LAW FIRM BLUEPRINT</text>
   <line x1="86" y1="112" x2="206" y2="112" stroke="#8a2a2a" stroke-width="3"/>
   <line x1="86" y1="120" x2="206" y2="120" stroke="#d9b166" stroke-width="1.5"/>
-  <text x="86" y="218" font-family="'Noto Serif', Georgia, serif" font-weight="700" font-size="82" fill="#1b2a4a">Agentic Legal</text>
-  <text x="86" y="304" font-family="'Noto Serif', Georgia, serif" font-weight="700" font-size="82" fill="#1b2a4a">Case Blueprint</text>
-  <text x="86" y="374" font-family="'Noto Sans', system-ui, sans-serif" font-weight="400" font-size="30" fill="#2b354b">A personal system for organizing your own court cases</text>
-  <text x="86" y="416" font-family="'Noto Sans', system-ui, sans-serif" font-weight="400" font-size="30" fill="#2b354b">with Google Drive, GitHub, and AI agents.</text>
+  <text x="86" y="218" font-family="'Noto Serif', Georgia, serif" font-weight="700" font-size="82" fill="#1b2a4a">AI for a Small</text>
+  <text x="86" y="304" font-family="'Noto Serif', Georgia, serif" font-weight="700" font-size="82" fill="#1b2a4a">Israeli Law Firm</text>
+  <text x="86" y="374" font-family="'Noto Sans', system-ui, sans-serif" font-weight="400" font-size="30" fill="#2b354b">Net HaMishpat, Odcanit, Nevo, and a business AI assistant:</text>
+  <text x="86" y="416" font-family="'Noto Sans', system-ui, sans-serif" font-weight="400" font-size="30" fill="#2b354b">risks, safeguards, and rollout steps.</text>
   <line x1="86" y1="538" x2="1212" y2="538" stroke="#d8d1c0" stroke-width="1.5"/>
-  <text x="86" y="584" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" font-size="22" fill="#404c66">Incl. Israel Boutique LegalTech Guide</text>
-  <text x="1212" y="584" text-anchor="end" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" font-size="22" fill="#404c66">Zero Case Binaries in Git <tspan fill="#9aa0ad"> · </tspan><tspan font-family="'Noto Sans Mono', ui-monospace, monospace" font-weight="700" font-size="21" fill="#8a2a2a">EN / RU / HE</tspan></text>
+  <text x="86" y="584" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" font-size="22" fill="#404c66">Research and proposed design</text>
+  <text x="1212" y="584" text-anchor="end" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" font-size="22" fill="#404c66">agentic-legal-case-blueprint.github.io <tspan fill="#9aa0ad"> · </tspan><tspan font-family="'Noto Sans Mono', ui-monospace, monospace" font-weight="700" font-size="21" fill="#8a2a2a">EN / RU / HE</tspan></text>
 </svg>

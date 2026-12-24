@@ -18,16 +18,12 @@ export function renderPage(content: SiteContent): string {
             <span>Layer ${escapeHtml(layer.number)}</span>
             <span>${escapeHtml(layer.tag)}</span>
           </div>
-          <h3 class="mt-3 text-lg font-semibold text-primary">${escapeHtml(layer.title)}</h3>
+          <h3 class="mt-3 text-lg font-semibold text-primary">${escapeHtml(layer.title)}${
+            layer.hebrewName
+              ? ` <span lang="he" dir="rtl" class="text-base font-normal text-secondary">(${escapeHtml(layer.hebrewName)})</span>`
+              : ''
+          }</h3>
           <p class="mt-2 text-sm leading-relaxed text-secondary">${escapeHtml(layer.summary)}</p>
-          <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-xs leading-relaxed text-secondary">
-            ${layer.details
-              .map(
-                (item) =>
-                  `<li class="flex gap-2"><span class="text-accent" aria-hidden="true">–</span><span>${escapeHtml(item)}</span></li>`,
-              )
-              .join('')}
-          </ul>
         </article>`,
     )
     .join('\n');
@@ -53,68 +49,56 @@ export function renderPage(content: SiteContent): string {
     )
     .join('\n');
 
-  const boutiqueLayersHtml = content.israelBoutique.layers
-    .map(
-      (layer) => `
-        <article class="rounded border border-line border-t-[3px] border-t-accent bg-[#fbfaf6] p-5">
-          <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
-            <span class="inline-flex items-center rounded-[2px] bg-primary px-2 py-0.5 font-semibold text-[#fbf7ec]">Layer ${escapeHtml(layer.number)}</span>
-            <span>${escapeHtml(layer.tag)}</span>
-          </div>
-          <h3 class="mt-3 text-base font-semibold text-primary">
-            ${escapeHtml(layer.title)}${
-              layer.hebrewName
-                ? ` <span lang="he" dir="rtl" class="font-sans text-sm font-normal text-secondary">(${escapeHtml(layer.hebrewName)})</span>`
-                : ''
-            }
-          </h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-secondary">${escapeHtml(layer.summary)}</p>
-        </article>`,
-    )
-    .join('\n');
-
-  const guardrailsHtml = content.guardrails
+  const risksHtml = content.risks
     .map(
       (item) => `
         <li class="border-l-2 border-line pl-4">
-          <h3 class="text-sm font-semibold text-primary">${escapeHtml(item.title)}</h3>
-          <p class="mt-1 text-sm leading-relaxed text-secondary">${escapeHtml(item.description)}</p>
+          <h3 class="text-sm font-semibold text-primary">${escapeHtml(item.risk)}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-secondary">${escapeHtml(item.safeguard)}</p>
         </li>`,
     )
     .join('\n');
 
-  const quickStartHtml = content.quickStart
+  const rolloutHtml = content.rollout
     .map(
-      (step) => `
+      (step, index) => `
         <li class="rounded-lg border border-line bg-surface/50 p-5">
-          <div class="flex items-baseline gap-3">
-            <span class="font-mono text-xs font-semibold text-accent">0${escapeHtml(step.step)}</span>
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs font-semibold text-accent">${index + 1}</span>
             <h3 class="text-sm font-semibold text-primary">${escapeHtml(step.title)}</h3>
           </div>
-          ${
-            step.command
-              ? `<pre class="mt-3 overflow-x-auto rounded border border-line bg-white px-3.5 py-2.5 text-xs text-primary"><code>${escapeHtml(step.command)}</code></pre>`
-              : ''
-          }
           <p class="mt-2.5 text-sm leading-relaxed text-secondary">${escapeHtml(step.note)}</p>
         </li>`,
     )
     .join('\n');
+
+  const bullets = (items: readonly string[]): string =>
+    items
+      .map(
+        (item) =>
+          `<li class="flex gap-2"><span class="text-accent" aria-hidden="true">–</span><span>${escapeHtml(item)}</span></li>`,
+      )
+      .join('');
+
+  const sourcesHtml = content.sources
+    .map(
+      (source) =>
+        `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4 hover:text-primary">${escapeHtml(source.label)}</a>`,
+    )
+    .join('\n            ');
 
   return `
   <div class="min-h-screen bg-white text-ink">
     <header class="border-b border-line">
       <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
         <a href="/" class="text-sm font-semibold tracking-tight text-primary">
-          ${escapeHtml(content.title)}
+          ${escapeHtml(content.projectName)}
         </a>
         <nav aria-label="Primary" class="flex items-center gap-5 text-xs font-medium text-secondary">
-          <a href="#architecture" class="hover:text-primary">Architecture</a>
+          <a href="#architecture" class="hover:text-primary">Law Firm Blueprint</a>
+          <a href="#personal" class="hover:text-primary">Personal System</a>
           <a href="#presentations" class="hover:text-primary">Presentations</a>
-          <a href="#israel-boutique" class="hover:text-primary">Israel Guide</a>
-          <a href="#guardrails" class="hover:text-primary">Guardrails</a>
-          <a href="#quick-start" class="hover:text-primary">Quick Start</a>
-          <a href="${escapeHtml(content.templateRepoUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-accent hover:text-primary">GitHub</a>
+          <a href="${escapeHtml(content.docsRepoUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-accent hover:text-primary">GitHub</a>
         </nav>
       </div>
     </header>
@@ -122,70 +106,140 @@ export function renderPage(content: SiteContent): string {
     <main class="mx-auto max-w-4xl px-6">
       <section class="border-b border-line py-16 sm:py-20">
         <p class="font-mono text-xs uppercase tracking-widest text-muted">
-          Public GitHub Template · MIT / CC BY 4.0 · Platform-Agnostic
+          Law Firm Blueprint
         </p>
         <h1 class="mt-4 text-3xl font-bold tracking-tight text-primary sm:text-5xl">
-          ${escapeHtml(content.title)}
+          ${escapeHtml(content.heading)}
         </h1>
-        <p class="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-secondary">
-          ${escapeHtml(content.tagline)}
-        </p>
-        <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-secondary">
           ${escapeHtml(content.intro)}
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
           <a
-            href="${escapeHtml(content.templateGenerateUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#architecture"
             class="inline-flex items-center rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-white transition hover:bg-secondary"
           >
-            Use This Template (Private)
-          </a>
-          <a
-            href="${escapeHtml(content.templateRepoUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center rounded-md border border-line bg-white px-5 py-2.5 text-sm font-medium text-primary transition hover:bg-surface"
-          >
-            View Template Repository
+            Read the Blueprint
           </a>
           <a
             href="#presentations"
-            class="inline-flex items-center px-3 py-2.5 text-sm font-medium text-accent underline underline-offset-4 hover:text-primary"
+            class="inline-flex items-center rounded-md border border-line bg-white px-5 py-2.5 text-sm font-medium text-primary transition hover:bg-surface"
           >
-            Download PDF Decks
+            Download the PDF
           </a>
         </div>
 
-        <div class="mt-8 rounded-md border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-amber-950">
-          <strong class="font-semibold">Do not fork for real legal cases.</strong>
-          Forks of public GitHub repositories cannot be made private. Always click
-          <em>Use This Template</em> and set your repository visibility to <strong>Private</strong>.
+        <div class="mt-8 rounded-md border border-line px-4 py-3 text-sm leading-relaxed">
+          <strong class="font-semibold">Status:</strong>
+          ${escapeHtml(content.status)}
         </div>
       </section>
 
       <section id="architecture" class="border-b border-line py-14">
         <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
-          Three Decoupled Layers
+          Architecture
         </h2>
         <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
-          Control Plane tooling separated from live case workspaces
+          Four layers, with a lawyer at the end
         </p>
-        <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <div class="mt-8 grid gap-5 sm:grid-cols-2">
           ${layersHtml}
         </div>
+        <p class="mt-6 max-w-3xl text-sm leading-relaxed text-secondary">
+          ${escapeHtml(content.dataFlow)}
+        </p>
+      </section>
+
+      <section id="risks" class="border-b border-line py-14">
+        <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
+          Risks and Safeguards
+        </h2>
+        <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
+          What can go wrong, and what to do about it
+        </p>
+        <ul class="mt-8 space-y-5">
+          ${risksHtml}
+        </ul>
+        <div class="mt-8 rounded border border-line border-l-[3px] border-l-accent bg-[#f3efe5] px-4 py-3 text-sm leading-relaxed text-secondary">
+          <strong class="font-semibold text-primary">${escapeHtml(content.ethicsTitle)}</strong>
+          ${escapeHtml(content.ethicsSummary)}
+        </div>
+      </section>
+
+      <section id="rollout" class="border-b border-line py-14">
+        <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
+          Rollout
+        </h2>
+        <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
+          Rules first, client data later
+        </p>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-secondary">
+          ${escapeHtml(content.tools)}
+        </p>
+        <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+          ${rolloutHtml}
+        </ol>
+      </section>
+
+      <section id="evidence" class="border-b border-line py-14">
+        <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
+          Evidence
+        </h2>
+        <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
+          What has been checked, and what has not
+        </p>
+        <div class="mt-8 grid gap-8 sm:grid-cols-2">
+          <div>
+            <h3 class="text-sm font-semibold text-primary">Checked in public sources, December 2026</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-secondary">
+              ${bullets(content.checked)}
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-sm font-semibold text-primary">Not checked</h3>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-secondary">
+              ${bullets(content.notChecked)}
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <span class="text-muted">Sources:</span>
+            ${sourcesHtml}
+        </div>
+      </section>
+
+      <section id="personal" class="border-b border-line py-14">
+        <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
+          Personal System
+        </h2>
+        <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
+          How I built this for myself
+        </p>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-secondary">
+          ${escapeHtml(content.personalIntro)}
+        </p>
+        <ul class="mt-5 space-y-2 text-sm leading-relaxed text-secondary">
+          ${bullets(content.personalLayers)}
+        </ul>
+        <a
+          href="${escapeHtml(content.templateRepoUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-7 inline-flex items-center rounded-md border border-line bg-white px-5 py-2.5 text-sm font-medium text-primary transition hover:bg-surface"
+        >
+          Open the Template on GitHub
+        </a>
       </section>
 
       <section id="presentations" class="border-b border-line py-14">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
-              Presentations (Auto-Built PDFs)
+              Presentations
             </h2>
             <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
-              Overview decks in English, Russian, and Hebrew (RTL)
+              Slides in English, Russian, and Hebrew
             </p>
           </div>
           <a
@@ -194,7 +248,7 @@ export function renderPage(content: SiteContent): string {
             rel="noopener noreferrer"
             class="font-mono text-xs text-accent underline underline-offset-4 hover:text-primary"
           >
-            Marp sources &amp; tokens ↗
+            Slide sources ↗
           </a>
         </div>
 
@@ -215,72 +269,10 @@ export function renderPage(content: SiteContent): string {
         </div>
       </section>
 
-      <section id="israel-boutique" class="border-b border-line py-14">
-        <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
-          ${escapeHtml(content.israelBoutique.eyebrow)}
-        </h2>
-        <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
-          ${escapeHtml(content.israelBoutique.heading)}
-        </p>
-        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-secondary">
-          ${escapeHtml(content.israelBoutique.intro)}
-        </p>
-
-        <div class="mt-7 grid gap-4 sm:grid-cols-2">
-          ${boutiqueLayersHtml}
-        </div>
-
-        <div class="mt-5 rounded border border-line border-l-[3px] border-l-accent bg-[#f3efe5] px-4 py-3 text-xs leading-relaxed text-secondary">
-          <strong class="font-semibold text-primary">${escapeHtml(content.israelBoutique.ethicsTitle)}</strong>
-          ${escapeHtml(content.israelBoutique.ethicsSummary)}
-        </div>
-
-        <div class="mt-5 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div class="flex flex-wrap items-center gap-4 font-mono">
-            <span class="text-muted">Full 6-slide deck:</span>
-            <a class="text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(content.israelBoutique.files.en)}" target="_blank" rel="noopener noreferrer">EN PDF</a>
-            <a class="text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(content.israelBoutique.files.ru)}" target="_blank" rel="noopener noreferrer">RU PDF</a>
-            <a class="text-accent underline underline-offset-4 hover:text-primary" href="${escapeHtml(content.israelBoutique.files.he)}" target="_blank" rel="noopener noreferrer">HE PDF (RTL)</a>
-          </div>
-          <a
-            href="${escapeHtml(content.israelBoutique.videoGuideUrl)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-mono text-accent underline underline-offset-4 hover:text-primary"
-          >
-            ${escapeHtml(content.israelBoutique.videoGuideLabel)}
-          </a>
-        </div>
-      </section>
-
-      <section id="guardrails" class="border-b border-line py-14">
-        <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
-          Core Guardrails
-        </h2>
-        <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
-          Citations checked by a script, not by the AI
-        </p>
-        <ul class="mt-8 space-y-5">
-          ${guardrailsHtml}
-        </ul>
-      </section>
-
-      <section id="quick-start" class="border-b border-line py-14">
-        <h2 class="text-xs font-mono font-semibold uppercase tracking-widest text-muted">
-          Quick Start
-        </h2>
-        <p class="mt-2 text-2xl font-bold tracking-tight text-primary">
-          From template to private case workspace
-        </p>
-        <ol class="mt-8 space-y-4">
-          ${quickStartHtml}
-        </ol>
-      </section>
-
       <section class="py-10">
         <p class="text-xs leading-relaxed text-muted">
-          <strong class="font-semibold text-secondary">Legal &amp; Ethics Notice:</strong>
-          This blueprint, scripts, and presentations are provided strictly for informational and document-organization purposes and do not constitute legal advice. Every quote, date, and legal citation must be verified directly against primary court records by you or your lawyer.
+          <strong class="font-semibold text-secondary">Notice:</strong>
+          This is an independent project for information only. It is not legal or ethics advice and is not affiliated with the vendors named here. Read the ethics opinion and the vendors’ terms yourself before relying on this design.
         </p>
       </section>
     </main>
@@ -289,8 +281,8 @@ export function renderPage(content: SiteContent): string {
       <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs text-muted">
         <p>© ${content.year} ${escapeHtml(content.author)} · Code: MIT · Presentations: CC BY 4.0</p>
         <div class="flex items-center gap-4 font-mono">
-          <a href="${escapeHtml(content.templateRepoUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Template Repo</a>
-          <a href="${escapeHtml(content.docsRepoUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Docs &amp; Decks Repo</a>
+          <a href="${escapeHtml(content.templateRepoUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Personal System</a>
+          <a href="${escapeHtml(content.docsRepoUrl)}" target="_blank" rel="noopener noreferrer" class="hover:text-primary">Site and Slides</a>
         </div>
       </div>
     </footer>

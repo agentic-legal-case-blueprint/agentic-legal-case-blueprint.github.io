@@ -39,8 +39,8 @@ assert.ok(
 );
 assert.ok(html.includes('name="twitter:card"'), 'Missing twitter:card meta tag');
 assert.ok(
-  html.includes('https://github.com/klimanovsky/agentic-legal-case-blueprint/generate'),
-  'Missing template /generate link in built HTML',
+  html.includes('href="https://github.com/klimanovsky/agentic-legal-case-blueprint"'),
+  'Missing personal template link in built HTML',
 );
 
 const expectedPdfs = [
@@ -89,13 +89,12 @@ for (const tag of anchorTags) {
     assert.ok(!tag.includes('target="_blank"'), `Internal link must not open in new tab: ${href}`);
   }
 }
-assert.ok(html.includes('id="israel-boutique"'), 'Missing #israel-boutique section in built HTML');
-assert.ok(
-  html.includes('https://www.youtube.com/watch?v=y06eQUpCRSA'),
-  'Missing Odcanit MCP YouTube guide link in built HTML',
-);
-assert.ok(externalCount >= 16, `Expected >= 16 external links, found ${externalCount}`);
-assert.ok(internalCount >= 7, `Expected >= 7 internal links, found ${internalCount}`);
+for (const id of ['architecture', 'risks', 'rollout', 'evidence', 'personal', 'presentations']) {
+  assert.ok(html.includes(`id="${id}"`), `Missing #${id} section in built HTML`);
+}
+assert.ok(html.includes('This is not a working integration'), 'Missing status line in built HTML');
+assert.ok(externalCount >= 14, `Expected >= 14 external links, found ${externalCount}`);
+assert.ok(internalCount >= 6, `Expected >= 6 internal links, found ${internalCount}`);
 
 const cssAssets = fs.existsSync(path.join(distDir, 'assets'))
   ? fs.readdirSync(path.join(distDir, 'assets')).filter((f) => f.endsWith('.css'))

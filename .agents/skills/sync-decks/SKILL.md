@@ -23,7 +23,7 @@ description: >
 2. **Preserve Structural Parity & Attribution:**
    - Keep the exact same number of slides (`---` separators) and `theme: case-blueprint`.
    - Preserve all external URLs (e.g., Odcanit MCP YouTube link, GitHub repository link) and technical paths verbatim.
-   - Always preserve the copyright notice (`© 2026 Leonid Klimanovsky`), clickable GitHub repository link, and `CC BY 4.0` license notice in `footer:` and on Slide 6.
+   - Always preserve the copyright notice (`© 2026 Leonid Klimanovsky`), clickable GitHub repository link, and `CC BY 4.0` license notice in `footer:` or on the last slide.
    - Keep `header:` and `footer:` translated cleanly in the target language.
 
 3. **Russian (`ru.md`) Layout Rules:**
@@ -57,4 +57,4 @@ description: >
          -o "dist/israel-legaltech-boutique-${lang}.pdf"
      done
      ```
-   - Verify every built PDF has **exactly 6 pages** (zero overflow). Delete `dist/` before committing.
+   - Verify every built PDF has the expected number of pages (6 for `blueprint`, 7 for `israel-legaltech`) and that no slide overflows. Delete `dist/` before committing.

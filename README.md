@@ -1,22 +1,25 @@
-# Agentic Legal Case Blueprint — Presentations & Docs Site
+# Agentic Legal Case Blueprint
 
-Companion public repository hosting the multilingual **Marp presentation decks** (`EN` / `RU` / `HE` RTL) and the static landing page (`site/`, deployed via GitHub Pages) for the main template repository:
+🌐 **Website:** [agentic-legal-case-blueprint.github.io](https://agentic-legal-case-blueprint.github.io/)
 
-👉 **Live Landing Page:** [agentic-legal-case-blueprint.github.io](https://agentic-legal-case-blueprint.github.io/)
-👉 **Main Template Repository:** [klimanovsky/agentic-legal-case-blueprint](https://github.com/klimanovsky/agentic-legal-case-blueprint)
+This project has two parts:
 
-Separating presentations and site assets into this companion repository keeps the main GitHub Template free of files a real case does not need.
+1. **Law Firm Blueprint:** a proposed AI architecture for a small Israeli law firm. It connects Net HaMishpat, Odcanit, Nevo, and a business AI assistant through MCP, and describes the risks, the safeguards, and the order of introduction.
+2. **Personal system:** [a working template](https://github.com/klimanovsky/agentic-legal-case-blueprint) for organizing your own court case, built on the same ideas and tested on a fictional case.
 
----
+> [!NOTE]
+> **The Law Firm Blueprint is research and a proposed design.** It is not a working integration, and it has not been tested with Odcanit. The last slide lists what has been checked in public sources and what has not.
 
-## Presentations (Auto-Built PDFs)
+This repository holds the slides and the website for both parts.
 
-All 6 PDFs are compiled from canonical English Markdown sources (`presentations/*/en.md`) using decoupled design tokens (`presentations/tokens.css` + `presentations/theme.css`) and bundled offline `.woff2` fonts, then published automatically to GitHub Releases on every version tag:
+## Presentations
 
-| Deck | English | Russian | Hebrew (RTL) |
+| Deck | English | Russian | Hebrew |
 | :--- | :--- | :--- | :--- |
-| **Architecture Blueprint** | [architecture-blueprint-en.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-en.pdf) | [architecture-blueprint-ru.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-ru.pdf) | [architecture-blueprint-he.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-he.pdf) |
-| **Israel LegalTech Boutique** | [israel-legaltech-boutique-en.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-en.pdf) | [israel-legaltech-boutique-ru.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-ru.pdf) | [israel-legaltech-boutique-he.pdf](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-he.pdf) |
+| **Law Firm Blueprint** | [EN PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-en.pdf) | [RU PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-ru.pdf) | [HE PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/israel-legaltech-boutique-he.pdf) |
+| **Personal system** | [EN PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-en.pdf) | [RU PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-ru.pdf) | [HE PDF](https://github.com/agentic-legal-case-blueprint/agentic-legal-case-blueprint.github.io/releases/latest/download/architecture-blueprint-he.pdf) |
+
+The PDFs are built from the Markdown sources in `presentations/` and published with every release.
 
 ---
 
@@ -71,8 +74,8 @@ npm run check    # typecheck, unit tests, static build & dist smoke checks
 │   ├── tokens.css                   # Editable design tokens + local @font-face
 │   ├── theme.css                    # Slide layout + Hebrew RTL/BiDi engine
 │   ├── fonts/                       # Bundled Noto Sans, Noto Serif & Noto Sans Mono .woff2 (SIL OFL 1.1)
-│   ├── blueprint/{en,ru,he}.md      # Architecture Blueprint deck (6 slides)
-│   └── israel-legaltech/{en,ru,he}.md # Israeli Boutique LegalTech deck (6 slides)
+│   ├── blueprint/{en,ru,he}.md      # Personal system deck (6 slides)
+│   └── israel-legaltech/{en,ru,he}.md # Law Firm Blueprint deck (7 slides)
 ├── site/                            # Static landing page (Vite + TypeScript + Tailwind CSS + Vitest)
 └── tests/
     └── test_presentations_parity.py # Deck parity, RTL, attribution & font checks

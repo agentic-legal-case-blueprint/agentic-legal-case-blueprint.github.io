@@ -1,6 +1,6 @@
 # AGENTS.md — Presentations & Landing Page Repository Rules
 
-This repository hosts the public multilingual Marp presentations (`presentations/`) and future static landing page (`site/`) for [`agentic-legal-case-blueprint`](https://github.com/klimanovsky/agentic-legal-case-blueprint).
+This repository hosts the public multilingual Marp presentations (`presentations/`) and the static landing page (`site/`). The main topic is the Law Firm Blueprint (`presentations/israel-legaltech/`), a proposed design for a small Israeli law firm. The second is the personal system, [`agentic-legal-case-blueprint`](https://github.com/klimanovsky/agentic-legal-case-blueprint).
 
 ## Mandatory Rules
 
@@ -16,3 +16,5 @@ This repository hosts the public multilingual Marp presentations (`presentations
    - Never commit `dist/` or compiled `.pdf` files. Keep bundled `presentations/fonts/*.woff2` tracked so offline CI builds remain deterministic; distribute PDFs via GitHub Releases (`.github/workflows/build-decks.yml`).
 5. **Attribution Preservation:**
    - Always preserve `© 2026 Leonid Klimanovsky`, the clickable link to `https://github.com/klimanovsky/agentic-legal-case-blueprint`, and the `CC BY 4.0` license notice across all decks.
+6. **Honest Status of the Law Firm Blueprint:**
+   - Always describe it as research and a proposed design, not a working integration. Do not claim a product feature without a public source, and keep the last slide ("What Has Been Checked, and What Has Not") up to date.
