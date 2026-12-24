@@ -37,7 +37,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
           ▼  (Поиск внутри дела + детерминированные Python-гардрейлы)
 [Слой 3: Платформо-независимый слой агентов (Control Plane в корне)]
   • `AGENTS.md` + `.agents/skills/` (`SKILL.md`) + `.agents/roles/` + `.githooks/pre-commit`
-  • Переносится между Antigravity, Claude Code, Codex, Gemini CLI, Cursor и локальными LLM
+  • Обычные файлы: ни данные, ни инструкции не привязаны к одному ИИ-агенту
 ```
 
 ---
