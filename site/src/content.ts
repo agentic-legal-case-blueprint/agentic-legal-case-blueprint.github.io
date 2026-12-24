@@ -45,6 +45,8 @@ export interface SiteContent {
   readonly ethicsTitle: string;
   readonly ethicsSummary: string;
   readonly tools: string;
+  readonly assistantRequirements: readonly string[];
+  readonly assistantExamples: string;
   readonly rollout: readonly RolloutStep[];
   readonly checked: readonly string[];
   readonly notChecked: readonly string[];
@@ -90,9 +92,9 @@ export const SITE_CONTENT: SiteContent = {
     {
       number: '3',
       tag: 'AI assistant',
-      title: 'Claude Team',
+      title: 'Business AI assistant',
       summary:
-        'Reads from Odcanit and prepares summaries, research notes, and first drafts for the lawyer.',
+        'Any tool that supports MCP and meets the firm’s requirements. Reads from Odcanit and prepares summaries, research notes, and first drafts.',
     },
     {
       number: '4',
@@ -124,7 +126,7 @@ export const SITE_CONTENT: SiteContent = {
     {
       risk: 'The AI provider stores client data',
       safeguard:
-        'Require a contract with no training on the firm’s data, and check retention separately. Claude Team and self-serve ChatGPT Business do not include zero data retention.',
+        'Require a contract with no training on the firm’s data, and check retention separately. Standard business plans may not include zero data retention.',
     },
     {
       risk: 'Wrong or invented citations',
@@ -135,7 +137,15 @@ export const SITE_CONTENT: SiteContent = {
   ethicsSummary:
     'Failure to follow it may create a rebuttable presumption of an ethics violation (Sec. 4). The client’s consent does not cover data about other people in the case, and the lawyer personally verifies every source before it reaches a court (Sec. 35).',
   tools:
-    'One set of tools: Odcanit in read-only mode, Nevo, and Claude Team. Claude comes first because the Nevo connector is documented only for it. Claude Team needs at least two members, so a lawyer working alone can take ChatGPT Business and search Nevo by hand.',
+    'Odcanit in read-only mode, Nevo, and an AI assistant of the firm’s choice. The Nevo connector is currently documented only for Claude, so with another assistant search Nevo by hand.',
+  assistantRequirements: [
+    'Supports MCP',
+    'Comes with a contract that rules out training on the firm’s data',
+    'States how long data is kept and how to delete it',
+    'Lets a lawyer approve each action',
+  ],
+  assistantExamples:
+    'Examples checked in December 2026: Claude Team (from two members), ChatGPT Business (from one seat).',
   rollout: [
     {
       title: 'Rules',

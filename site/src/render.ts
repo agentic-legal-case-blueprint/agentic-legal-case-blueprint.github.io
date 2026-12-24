@@ -177,6 +177,11 @@ export function renderPage(content: SiteContent): string {
         <p class="mt-3 max-w-3xl text-sm leading-relaxed text-secondary">
           ${escapeHtml(content.tools)}
         </p>
+        <h3 class="mt-6 text-sm font-semibold text-primary">What the AI assistant must offer</h3>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-secondary">
+          ${bullets(content.assistantRequirements)}
+        </ul>
+        <p class="mt-3 text-xs leading-relaxed text-muted">${escapeHtml(content.assistantExamples)}</p>
         <ol class="mt-8 grid gap-4 sm:grid-cols-2">
           ${rolloutHtml}
         </ol>
