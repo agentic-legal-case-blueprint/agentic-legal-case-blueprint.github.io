@@ -29,8 +29,8 @@ footer: "© 2026 Leonid Klimanovsky · Proposed design, not a working integratio
         │  ▲
    read │  │ write: off at first, later only with a lawyer's approval
         ▼  │
-[3. AI assistant: Claude Team]  ◄── search and links ──►  [4. Legal research: Nevo (נבו)]
-   summaries, research notes, first drafts                   decisions and legislation
+[3. AI assistant: any business tool with MCP]  ◄── search and links ──►  [4. Legal research: Nevo (נבו)]
+   summaries, research notes, first drafts                                  decisions and legislation
         │
         ▼
 [Lawyer]  opens every source, approves every action, files with the court
@@ -46,8 +46,8 @@ The firm keeps working in Odcanit and Word. Nobody needs Git or Markdown, and th
 | :--- | :--- | :--- |
 | **Net HaMishpat → Odcanit** | Downloads new decisions, motions, and hearing minutes into the case file and updates the calendar | The computer must be on, and the case needs its court number. Compare with the court site regularly |
 | **Machine transcripts** (`תמליל מכונה`) | Hearing audio with synchronized text, since January 2026 | Only courtrooms with a recording system. Nobody has proofread the text |
-| **Odcanit MCP** (`ai.od.co.il/mcp`, version 2.2) | Lets an AI assistant read cases, tasks, and the calendar, and also **add, change, and delete records and send SMS**. Actions are logged | **Ethical walls (`מידור`) are not enforced** through this connection. A read-only mode is available |
-| **Nevo MCP** (`stream.nevo.co.il/mcp/nevo`) | Legal research in plain Hebrew, with links to the source in Nevo | A free pilot for subscribers, with no announced end date or price. Documented for Claude only |
+| **Odcanit MCP** (`ai.od.co.il/mcp`, version 2.2) | Lets any AI tool that supports this type of MCP connection read cases, tasks, and the calendar, and also **add, change, and delete records and send SMS**. Actions are logged | **Ethical walls (`מידור`) are not enforced** through this connection. A read-only mode is available |
+| **Nevo MCP** (`stream.nevo.co.il/mcp/nevo`) | Legal research in plain Hebrew, with links to the source in Nevo | A free pilot for subscribers, with no announced end date or price. Documented for Claude only, so with another AI tool search Nevo by hand |
 
 Sources: [Net HaMishpat download guide](https://kb.od.co.il/Article-2111) · [machine transcripts](https://jokopost.com/law/58704/) · [Odcanit 2.2](https://kb.od.co.il/Article-5430) · [Odcanit MCP FAQ](https://www.od.co.il/mcp-faq/) · [Odcanit setup video](https://www.youtube.com/watch?v=y06eQUpCRSA) · [Nevo connector review](https://ai4law.co.il/nevo-claude-connector-pilot/)
 
@@ -60,11 +60,11 @@ Sources: [Net HaMishpat download guide](https://kb.od.co.il/Article-2111) · [ma
 | **Ethical walls do not work through MCP.** A lawyer could reach a case that is closed to them in Odcanit | If the firm has such cases, do not connect Odcanit until the vendor enforces `מידור` |
 | **The AI can change or delete records and send SMS** | Start in read-only mode. Later, allow writing only when a lawyer approves each action. Never allow deletion or SMS |
 | **Instructions hidden in the other side's documents** (prompt injection) | Treat every incoming document as untrusted data. Plant such instructions in a test case and check that the AI ignores them |
-| **The AI provider stores client data** | Require a contract with no training on the firm's data. Check retention and deletion separately: Claude Team and self-serve ChatGPT Business do not include zero data retention |
+| **The AI provider stores client data** | Require a contract with no training on the firm's data. Check retention and deletion separately: standard business plans may not include zero data retention |
 | **Wrong or invented citations** | A lawyer opens every cited decision in Nevo before using it |
 | **A research question reveals the case** | Ask Nevo about the legal issue, without names or identifying facts |
 
-Sources: [Odcanit MCP FAQ](https://www.od.co.il/mcp-faq/) · [zero data retention at Anthropic](https://code.claude.com/docs/en/zero-data-retention) · [ChatGPT Business](https://help.openai.com/en/articles/8792828)
+Sources: [Odcanit MCP FAQ](https://www.od.co.il/mcp-faq/) · [zero data retention: Anthropic](https://code.claude.com/docs/en/zero-data-retention) · [OpenAI](https://help.openai.com/en/articles/8792828)
 
 ---
 
@@ -84,9 +84,13 @@ The National Ethics Committee of the Israel Bar Association updated Opinion **AT
 
 ---
 
+<!-- _class: compact -->
+
 ## 5. One Set of Tools, Introduced Step by Step
 
-**Tools:** Odcanit in read-only mode + Nevo + Claude Team. Claude is the first choice because the Nevo connector is documented only for it. Claude Team needs [at least two members](https://support.claude.com/en/articles/9266767); a lawyer working alone can take ChatGPT Business, which [starts at one seat](https://help.openai.com/en/articles/8792828), and search Nevo by hand.
+**Tools:** Odcanit in read-only mode, Nevo, and an AI assistant of the firm's choice. The assistant must support MCP, come with a contract that rules out training on the firm's data, state how long data is kept and how to delete it, and let a lawyer approve each action.
+
+*Examples checked in December 2026: Claude Team ([from two members](https://support.claude.com/en/articles/9266767)), ChatGPT Business ([from one seat](https://help.openai.com/en/articles/8792828)).*
 
 1. **Rules.** Decide which tools are allowed, which data is off limits, who is responsible, and when to tell the client.
 2. **Vendors.** Check contracts, retention, deletion, training on data, and account settings.

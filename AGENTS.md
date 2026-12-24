@@ -18,3 +18,5 @@ This repository hosts the public multilingual Marp presentations (`presentations
    - Always preserve `© 2026 Leonid Klimanovsky`, the clickable link to `https://github.com/klimanovsky/agentic-legal-case-template`, and the `CC BY 4.0` license notice across all decks.
 6. **Honest Status of the Law Firm Blueprint:**
    - Always describe it as research and a proposed design, not a working integration. Do not claim a product feature without a public source, and keep the last slide ("What Has Been Checked, and What Has Not") up to date.
+7. **No Single AI Product in the Architecture:**
+   - Describe the AI layer by its requirements. Name AI products only as dated examples, in vendor facts, and in sources.

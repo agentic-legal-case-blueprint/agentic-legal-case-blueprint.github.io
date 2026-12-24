@@ -61,9 +61,14 @@ describe('static landing page content & renderer', () => {
     const html = renderPage(SITE_CONTENT);
     expect(html).toContain('מידור');
     expect(html).toContain('read-only mode');
-    expect(html).toContain('do not include zero data retention');
+    expect(html).toContain('may not include zero data retention');
     expect(html).toContain('untrusted data');
     expect(html).toContain('may create a rebuttable presumption');
+  });
+
+  it('does not tie the architecture to one AI product', () => {
+    const architecture = JSON.stringify([SITE_CONTENT.layers, SITE_CONTENT.dataFlow]);
+    expect(architecture).not.toMatch(/Claude|ChatGPT|Copilot|Gemini/);
   });
 
   it('puts rules before any client data in the rollout', () => {
