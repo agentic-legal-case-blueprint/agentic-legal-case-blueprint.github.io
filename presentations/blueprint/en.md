@@ -37,7 +37,7 @@ footer: "© 2026 Leonid Klimanovsky · [github.com/klimanovsky/agentic-legal-cas
           ▼  (Scoped text search + deterministic Python guardrails)
 [Layer 3: Platform-Agnostic Agent Layer (Repository Root Control Plane)]
   • `AGENTS.md` + `.agents/skills/` (`SKILL.md`) + `.agents/roles/` + `.githooks/pre-commit`
-  • Portable across Antigravity, Claude Code, Codex, Gemini CLI, Cursor, or local LLMs
+  • Plain files: neither the data nor the instructions are tied to one AI agent
 ```
 
 ---
